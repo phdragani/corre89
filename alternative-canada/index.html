@@ -154,7 +154,7 @@ if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.s
 </script>
 <script>
 (function(){var B='https://corre89.goatcounter.com/count';
-function gc(p,t,ev){try{if(navigator.webdriver)return;var q='p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t||document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2);var u=B+'?'+q;if(navigator.sendBeacon&&navigator.sendBeacon(u))return;var i=new Image();i.src=u}catch(_){}}
+function gc(p,t,ev){try{if(navigator.webdriver)return;var q='p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t||document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2);var u=B+'?'+q;var i=new Image();i.src=u}catch(_){}}
 gc(location.pathname,document.title,false);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.btns a');if(!a)return;gc('clique/'+(a.getAttribute('data-pl')||'')+'/'+a.className,'Clique '+a.textContent.trim(),true)});
 })();
