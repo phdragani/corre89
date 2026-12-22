@@ -67,7 +67,7 @@ main{max-width:880px;margin:0 auto;padding:28px 16px 40px;display:grid;gap:20px}
 .pl:target{outline:3px solid var(--yel);outline-offset:2px}
 .tag{display:inline-block;font-weight:600;font-size:13px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:999px}
 .pl h2{font-size:clamp(26px,4.6vw,34px);margin:10px 0 4px}
-.pl .when{margin:0 0 16px;font-size:14px;opacity:.75}
+.pl h2{margin-bottom:16px}
 .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .btns a{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:#fff;transition:transform .12s}
@@ -147,7 +147,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const btns=p=>`<div class="btns">${Object.keys(I).map(k=>`<a class="${k}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div>`;
 if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHTML=`<section class="pl solo"><p class="pick">Escolha seu aplicativo</p>${btns(p)}</section><a class="todas" href="https://phdragani.github.io/corre89/">Ver todas as paradas do Corre 89</a>`;}
 else document.getElementById('lista').innerHTML=P.map(p=>`<section class="pl${p.feat?' feat':''}" id="${p.id}">
-<span class="tag">${esc(p.tag)}</span><h2>${esc(p.nome)}</h2><p class="when">${esc(p.quando)}</p>
+<span class="tag">${esc(p.tag)}</span><h2>${esc(p.nome)}</h2>
 <div class="btns">${Object.keys(I).map(k=>`<a class="${k}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div></section>`).join('');
 if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}
 }
