@@ -29,7 +29,7 @@ def gerar(slug):
  body{{margin:0;background:var(--red);color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}}h1,h2{{font:400 1em/1.1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase}}p{{margin:0}}a{{color:inherit}}
  :focus-visible{{outline:3px solid var(--yel);outline-offset:3px}}
  header{{position:relative;overflow:hidden;padding:26px 16px 24px}}header::before{{content:"";position:absolute;right:-90px;top:-110px;width:270px;height:270px;border-radius:50%;background:var(--yel)}}
- .w{{max-width:1040px;margin:0 auto;position:relative}}header h1{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:34px;text-shadow:3px 3px 0 var(--k)}}header img{{width:180px;filter:drop-shadow(3px 3px 0 #111)}}
+ .w{{max-width:1040px;margin:0 auto;position:relative}}header h1{{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;font-size:34px;text-shadow:3px 3px 0 var(--k)}}header img{{width:200px;height:auto;filter:drop-shadow(2px 2px 0 #111)}}
  .d{{display:inline-block;margin-top:14px;background:var(--blue);border:3px solid var(--k);border-radius:99px;padding:4px 18px;font-weight:700;font-size:18px}}
  main{{padding:22px 16px 36px}}.s{{font-size:38px;text-shadow:3px 3px 0 var(--k);margin:26px 0 16px}}main .s:first-child{{margin-top:6px}}article{{break-inside:avoid;margin:0 6px 24px 0}}@media(min-width:820px){{.g{{columns:2;column-gap:22px}}header h1{{font-size:52px}}header img{{width:280px}}}}
  article{{background:#fff;color:var(--k);border:4px solid var(--k);box-shadow:6px 6px 0 var(--k)}}.top{{display:flex;min-height:88px}}iframe{{border-top:4px solid var(--k)!important}}
@@ -39,9 +39,9 @@ def gerar(slug):
  .a{{display:grid;gap:12px;margin-top:30px;max-width:520px;margin-inline:auto}}.a button,.a a{{font:700 17px Poppins,sans-serif;min-height:54px;border:4px solid var(--k);box-shadow:5px 5px 0 var(--k);background:var(--yel);color:var(--k);text-align:center;text-decoration:none;display:grid;place-items:center;cursor:pointer;border-radius:0}}.a a{{background:#fff;padding:8px 12px}}.a .f{{background:var(--yel)}}
  footer{{background:var(--k);padding:26px 16px;text-align:center;font-size:15px}}footer img{{width:110px;margin:12px auto 0;display:block}}
  </style></head><body>
- <header><div class="w"><h1>Livrão do <img src="../../logo-branco.png" alt="Corre 89"></h1><span class="d">{d["data"]}</span></div></header>
+ <header><div class="w"><h1>Livrão do <img src="../../logo-ph.png" alt="Corre 89 com PH Dragani" width="900" height="300"></h1><span class="d">{d["data"]}</span></div></header>
  <main><div class="w">{cards}<div class="a"><a class="f" href="{FORM}" target="_blank" rel="noopener">Faltou alguma informação? Conta pra gente!</a><a href="../../ao-vivo/">Ouvir o Corre 89 ao vivo</a></div></div></main>
- <footer>Com PH Dragani, de segunda a sexta, das 14h às 17h, na<img src="../../logo89.png" alt="89 A Rádio Rock"></footer>
+ <footer>De segunda a sexta, das 14h às 17h, na<img src="../../logo89.png" alt="89 A Rádio Rock"></footer>
  <script>(()=>{{const h=new Date(),a=Math.max({d['ano']},h.getFullYear()-(h<new Date(h.getFullYear(),{mm-1},{dd})?1:0));document.querySelectorAll('.i').forEach(c=>{{const n=a-c.dataset.y;if(n>0)c.innerHTML='<small>'+c.dataset.v+'</small><b>'+n+'</b><small>'+(n==1?'ano':'anos')+'</small>'}})}})()</script>
  </body></html>'''
  O=RR+f'livrao/{d["slug"]}/';os.makedirs(O,exist_ok=True);open(O+'index.html','w').write(P)
@@ -49,7 +49,7 @@ def gerar(slug):
  nm=''.join(f'<li>{e(x)}</li>' for x in d['og'])
  G=f'''<meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@700&display=swap" rel="stylesheet"><style>*{{box-sizing:border-box;margin:0;padding:0}}body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#C01528;color:#fff;font:700 25px Poppins}}.x{{position:absolute}}ul{{list-style:none}}li{{font:400 47px/1.32 Anton;text-transform:uppercase;text-shadow:4px 4px 0 #111;white-space:nowrap}}</style>
  <div class=x style="background:#F1B30C;width:400px;height:400px;border-radius:50%;left:890px;top:-122px"></div><div class=x style="background:#0399C9;width:340px;height:340px;border-radius:50%;left:-120px;top:450px"></div><div class=x style="inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 7px,transparent 7px 17px)"></div>
- <div class=x style="left:70px;top:62px;font:400 72px/90px Anton;text-shadow:5px 5px 0 #111">LIVRÃO DO</div><img class=x src="{R}logo-branco.png" style="left:372px;top:58px;width:400px;filter:drop-shadow(5px 5px 0 #111)">
+ <div class=x style="left:70px;top:62px;font:400 72px/90px Anton;text-shadow:5px 5px 0 #111">LIVRÃO DO</div><img class=x src="{R}logo-ph.png" style="left:372px;top:60px;width:430px;filter:drop-shadow(5px 5px 0 #111)">
  <div class=x style="left:70px;top:172px;padding:0 24px;height:54px;line-height:46px;background:#0399C9;border:4px solid #111;border-radius:99px;font-size:26px">{d["data"]}</div><ul class=x style="left:70px;top:246px">{nm}</ul>
  <img class=x src="{R}ph.jpg" style="left:823px;top:187px;width:300px;height:300px;object-fit:cover;border:5px solid #111;padding:11px;background:#F1B30C;box-shadow:7px 7px 0 #111"><img class=x src="{R}logo89.png" style="left:1010px;top:526px;width:113px">'''
  open('/tmp/og.html','w').write(G)
