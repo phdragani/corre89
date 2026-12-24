@@ -43,7 +43,7 @@ def gerar(slug):
  <main><div class="w">{cards}<div class="a"><a class="f" href="{FORM}" target="_blank" rel="noopener">Faltou alguma informação? Conta pra gente!</a><a href="../../ao-vivo/">Ouvir o Corre 89 ao vivo</a></div></div></main>
  <footer>De segunda a sexta, das 14h às 17h, na<img src="../../logo89.png" alt="89 A Rádio Rock"></footer>
  <script>(()=>{{const h=new Date(),a=Math.max({d['ano']},h.getFullYear()-(h<new Date(h.getFullYear(),{mm-1},{dd})?1:0));document.querySelectorAll('.i').forEach(c=>{{const n=a-c.dataset.y;if(n>0)c.innerHTML='<small>'+c.dataset.v+'</small><b>'+n+'</b><small>'+(n==1?'ano':'anos')+'</small>'}})}})()</script>
- </body></html>'''
+ <script>(function(){{try{{if(navigator.webdriver)return;var u='https://corre89.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}}catch(_){{}}}})();</script></body></html>'''
  O=RR+f'livrao/{d["slug"]}/';os.makedirs(O,exist_ok=True);open(O+'index.html','w').write(P)
  R='file://'+RR
  nm=''.join(f'<li>{e(x)}</li>' for x in d['og'])
