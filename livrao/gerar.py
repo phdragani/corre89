@@ -1,7 +1,8 @@
 # Gera as páginas do Livrão. Uso: python3 livrao/gerar.py 2412 2512 ...  (lê livrao/dias/DDMM.json)
 import json,html,sys,os
 from urllib.parse import quote
-from playwright.sync_api import sync_playwright
+try: from playwright.sync_api import sync_playwright
+except ImportError: sync_playwright=None
 RR=os.path.abspath(os.path.dirname(__file__)+'/..')+'/'
 B='https://phdragani.github.io/corre89/'
 MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split()
@@ -52,6 +53,7 @@ def gerar(slug):
  <div class=x style="left:70px;top:172px;padding:0 24px;height:54px;line-height:46px;background:#0399C9;border:4px solid #111;border-radius:99px;font-size:26px">{d["data"]}</div><ul class=x style="left:70px;top:246px">{nm}</ul>
  <img class=x src="{R}ph.jpg" style="left:823px;top:187px;width:300px;height:300px;object-fit:cover;border:5px solid #111;padding:11px;background:#F1B30C;box-shadow:7px 7px 0 #111"><img class=x src="{R}logo89.png" style="left:1010px;top:526px;width:113px">'''
  open('/tmp/og.html','w').write(G)
+ if not sync_playwright: print('AVISO: sem playwright, og.jpg nao foi refeito');return
  with sync_playwright() as p:
      b=p.chromium.launch();g=b.new_page(viewport={'width':1200,'height':630});g.goto('file:///tmp/og.html');g.wait_for_timeout(900);g.screenshot(path=O+'og.jpg',type='jpeg',quality=88)
      for w in(360,1100):
