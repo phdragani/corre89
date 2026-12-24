@@ -89,13 +89,13 @@ async function ligaTV(){const eu=++ligando,quer=comSom;$('rl').classList.add('g'
  if(dmp){const v=dmp;dmp=null;try{v.destroy()}catch(_){}}$('dm').remove();const n=document.createElement('div');n.id='dm';$('tv').prepend(n);
  try{const p=await dailymotion.createPlayer('dm',{video:'x7wjrui',params:{mute:true}});if(eu!=ligando)return;dmp=p;const ini=feito=Date.now();$('rl').classList.remove('g');$('som').hidden=quer||volta;
   $('som').onclick=()=>{comSom=true;p.setMute(false);p.setVolume(1);p.play();$('som').hidden=true};
-  p.on(dailymotion.events.PLAYER_VOLUMECHANGE,s=>{if(p!=dmp||volta||quer&&Date.now()-ini<5e3)return;comSom=!s.playerIsMuted;$('som').hidden=comSom});
+  p.on(dailymotion.events.PLAYER_VOLUMECHANGE,()=>setTimeout(async()=>{if(p!=dmp||volta||quer&&Date.now()-ini<8e3)return;try{const e=await p.getState();if(p==dmp&&!volta){comSom=!e.playerIsMuted;$('som').hidden=comSom}}catch(_){}},400));
   if(quer&&!volta){p.setMute(false);p.setVolume(1);p.play();setTimeout(async()=>{try{const s=await p.getState();if(p==dmp&&!volta&&!s.playerIsPlaying&&!s.playerIsBuffering){comSom=false;p.setMute(true);p.play();$('som').hidden=false}}catch(_){}},5e3)}
  }catch(_){if(eu==ligando)quadroSimples()}}
 $('rl').onclick=()=>{espera=12e3;ligaTV()};
 // atraso = quanto o vídeo ficou para trás do ao vivo desde que começou; passou do limite, recarrega no ao vivo
 async function vigia(volta0){const p=dmp;if(!p||document.hidden){parou=0;return}const s=await Promise.race([p.getState().catch(()=>null),new Promise(k=>setTimeout(k,3e3,null))]);if(p!=dmp||document.hidden)return;
- const t=s?s.videoTime:tAnt,anda=s&&t!=tAnt;if(s&&!volta&&s.playerIsPlaying&&Date.now()-feito>6e3){comSom=!s.playerIsMuted;$('som').hidden=comSom}
+ const t=s?s.videoTime:tAnt,anda=s&&t!=tAnt;if(s&&!volta&&s.playerIsPlaying&&Date.now()-feito>8e3){comSom=!s.playerIsMuted;$('som').hidden=comSom}
  if(s&&s.adIsPlaying){tAnt=t;parou=0;return}
  if(s&&t>0&&base<1/0&&(s.playerIsPlaying||volta0&&tocava)&&Date.now()/1e3-t-base>(volta0?6:30))return ligaTV();
  if(anda||s&&!s.playerIsPlaying&&!s.playerIsBuffering){if(s.playerIsPlaying&&tAnt>0&&anda){espera=12e3;base=Math.min(base,Date.now()/1e3-t)}tocava=s.playerIsPlaying;tAnt=t;parou=0;return}

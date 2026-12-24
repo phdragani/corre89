@@ -10,20 +10,20 @@
  ],
  "itens": [
   {
-   "v": "há",
-   "y": 1956,
-   "n": "“Blue Suede Shoes”",
-   "t": "Carl Perkins lançou o single.",
-   "p": "sp",
-   "i": "track/6SjH5Nq3UBgHfz84hWKgDt"
-  },
-  {
    "v": "faz",
    "y": 1980,
    "n": "Richie Faulkner",
    "t": "Guitarrista do Judas Priest",
    "p": "yt",
    "i": "CUzcxJNZKC4"
+  },
+  {
+   "v": "há",
+   "y": 1956,
+   "n": "“Blue Suede Shoes”",
+   "t": "Carl Perkins lançou o single.",
+   "p": "sp",
+   "i": "track/6SjH5Nq3UBgHfz84hWKgDt"
   },
   {
    "v": "há",
@@ -43,11 +43,11 @@
   },
   {
    "v": "há",
-   "y": 2015,
-   "n": "“Uma Noite no Museu 3: O Segredo da Tumba”",
+   "y": 1998,
+   "n": "“Advogado do Diabo”",
    "t": "Estreou nos cinemas brasileiros.",
    "p": "yt",
-   "i": "KMKk7Dn__-Y"
+   "i": "etrZJJC4ox8"
   },
   {
    "v": "há",
@@ -59,19 +59,19 @@
   },
   {
    "v": "há",
-   "y": 1998,
-   "n": "“Advogado do Diabo”",
+   "y": 2015,
+   "n": "“Uma Noite no Museu 3: O Segredo da Tumba”",
    "t": "Estreou nos cinemas brasileiros.",
    "p": "yt",
-   "i": "etrZJJC4ox8"
+   "i": "KMKk7Dn__-Y"
   },
   {
-   "v": "faz",
-   "y": 1946,
-   "n": "Roberto Rivellino",
-   "t": "Ex-jogador, campeão do mundo em 1970",
+   "v": "faria",
+   "y": 1936,
+   "n": "Emiliano Queiroz",
+   "t": "Ator, o Dirceu Borboleta de “O Bem-Amado”. Morreu em 2024, aos 88 anos.",
    "p": "yt",
-   "i": "jd2mAG6Eehg"
+   "i": "qxO8FV0rB2k"
   },
   {
    "v": "faz",
@@ -82,12 +82,12 @@
    "i": "O9S1RKNgdLw"
   },
   {
-   "v": "faria",
-   "y": 1936,
-   "n": "Emiliano Queiroz",
-   "t": "Ator, o Dirceu Borboleta de “O Bem-Amado”. Morreu em 2024, aos 88 anos.",
+   "v": "faz",
+   "y": 1946,
+   "n": "Roberto Rivellino",
+   "t": "Ex-jogador, campeão do mundo em 1970",
    "p": "yt",
-   "i": "qxO8FV0rB2k"
+   "i": "jd2mAG6Eehg"
   },
   {
    "v": "há",

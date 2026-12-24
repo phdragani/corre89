@@ -10,6 +10,22 @@
  ],
  "itens": [
   {
+   "v": "faz",
+   "y": 1965,
+   "n": "Dexter Holland",
+   "t": "Vocal e guitarrista do Offspring",
+   "p": "yt",
+   "i": "Abrn8aVQ76Q"
+  },
+  {
+   "v": "faz",
+   "y": 1998,
+   "n": "Danny Wagner",
+   "t": "Baterista do Greta Van Fleet",
+   "p": "yt",
+   "i": "aJg4OJxp-co"
+  },
+  {
    "v": "há",
    "y": 2001,
    "n": "Cássia Eller",
@@ -18,12 +34,12 @@
    "i": "nU1XBt54DLM"
   },
   {
-   "v": "faz",
-   "y": 1965,
-   "n": "Dexter Holland",
-   "t": "Vocal e guitarrista do Offspring",
+   "v": "faria",
+   "y": 1947,
+   "n": "Cozy Powell",
+   "t": "Baterista do Rainbow e do Whitesnake. Morreu em 1998, aos 50 anos.",
    "p": "yt",
-   "i": "Abrn8aVQ76Q"
+   "i": "1P17ct4e5OE"
   },
   {
    "v": "faz",
@@ -35,14 +51,6 @@
   },
   {
    "v": "faz",
-   "y": 1998,
-   "n": "Danny Wagner",
-   "t": "Baterista do Greta Van Fleet",
-   "p": "yt",
-   "i": "aJg4OJxp-co"
-  },
-  {
-   "v": "faz",
    "y": 1970,
    "n": "Glen Phillips",
    "t": "Vocal do Toad The Wet Sprocket",
@@ -50,20 +58,12 @@
    "i": "AVYYpNaSs2Y"
   },
   {
-   "v": "faria",
+   "v": "faz",
    "y": 1947,
-   "n": "Cozy Powell",
-   "t": "Baterista do Rainbow e do Whitesnake. Morreu em 1998, aos 50 anos.",
+   "n": "Ted Danson",
+   "t": "Ator, o Michael de “The Good Place”",
    "p": "yt",
-   "i": "1P17ct4e5OE"
-  },
-  {
-   "v": "há",
-   "y": 2022,
-   "n": "Pelé",
-   "t": "Morreu, aos 82 anos, o Rei do Futebol.",
-   "p": "yt",
-   "i": "ioA0DwrriWM"
+   "i": "29iKAAeRvI4"
   },
   {
    "v": "faz",
@@ -82,12 +82,12 @@
    "i": "fOBIAa0n4mE"
   },
   {
-   "v": "faz",
-   "y": 1947,
-   "n": "Ted Danson",
-   "t": "Ator, o Michael de “The Good Place”",
+   "v": "há",
+   "y": 2022,
+   "n": "Pelé",
+   "t": "Morreu, aos 82 anos, o Rei do Futebol.",
    "p": "yt",
-   "i": "29iKAAeRvI4"
+   "i": "ioA0DwrriWM"
   }
  ],
  "post": "Dia de lembrar Cássia Eller e Pelé. E Dexter Holland, do Offspring, faz aniversário."

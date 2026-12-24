@@ -10,20 +10,20 @@
  ],
  "itens": [
   {
-   "v": "há",
-   "y": 1968,
-   "n": "“Touch Me”",
-   "t": "O Doors lançou o single.",
-   "p": "sp",
-   "i": "track/4BVE5tIIpYabZcYCbephNW"
+   "v": "faz",
+   "y": 1950,
+   "n": "Hugh McDonald",
+   "t": "Baixista do Bon Jovi",
+   "p": "yt",
+   "i": "_Ri2KEiXlNk"
   },
   {
    "v": "há",
-   "y": 2015,
-   "n": "Lemmy Kilmister",
-   "t": "Morreu, aos 70 anos, o vocal e baixista do Motörhead.",
+   "y": 1983,
+   "n": "Dennis Wilson",
+   "t": "Morreu, aos 39 anos, o baterista dos Beach Boys.",
    "p": "yt",
-   "i": "LZ5fIKmn1ok"
+   "i": "o8RiJW27sy8"
   },
   {
    "v": "há",
@@ -35,19 +35,19 @@
   },
   {
    "v": "há",
-   "y": 1983,
-   "n": "Dennis Wilson",
-   "t": "Morreu, aos 39 anos, o baterista dos Beach Boys.",
+   "y": 2015,
+   "n": "Lemmy Kilmister",
+   "t": "Morreu, aos 70 anos, o vocal e baixista do Motörhead.",
    "p": "yt",
-   "i": "o8RiJW27sy8"
+   "i": "LZ5fIKmn1ok"
   },
   {
-   "v": "faz",
-   "y": 1950,
-   "n": "Hugh McDonald",
-   "t": "Baixista do Bon Jovi",
-   "p": "yt",
-   "i": "_Ri2KEiXlNk"
+   "v": "há",
+   "y": 1968,
+   "n": "“Touch Me”",
+   "t": "O Doors lançou o single.",
+   "p": "sp",
+   "i": "track/4BVE5tIIpYabZcYCbephNW"
   },
   {
    "v": "há",
@@ -64,22 +64,6 @@
    "t": "Criador de heróis da Marvel. Morreu em 2018, aos 95 anos.",
    "p": "yt",
    "i": "VMQMylyL-Os"
-  },
-  {
-   "v": "faz",
-   "y": 1954,
-   "n": "Denzel Washington",
-   "t": "Ator de “O Protetor”",
-   "p": "yt",
-   "i": "4dvYznqqqPo"
-  },
-  {
-   "v": "faz",
-   "y": 1948,
-   "n": "Edgar Vivar",
-   "t": "Ator, o Seu Barriga do “Chaves”",
-   "p": "yt",
-   "i": "3r3ucyrdsAM"
   },
   {
    "v": "faria",
@@ -99,6 +83,30 @@
   },
   {
    "v": "faz",
+   "y": 1948,
+   "n": "Edgar Vivar",
+   "t": "Ator, o Seu Barriga do “Chaves”",
+   "p": "yt",
+   "i": "3r3ucyrdsAM"
+  },
+  {
+   "v": "faz",
+   "y": 1954,
+   "n": "Denzel Washington",
+   "t": "Ator de “O Protetor”",
+   "p": "yt",
+   "i": "4dvYznqqqPo"
+  },
+  {
+   "v": "faz",
+   "y": 1966,
+   "n": "Giulia Gam",
+   "t": "Atriz da novela “Que Rei Sou Eu?”",
+   "p": "yt",
+   "i": "JGQ2nRFyh5M"
+  },
+  {
+   "v": "faz",
    "y": 1979,
    "n": "Noomi Rapace",
    "t": "Atriz de “Prometheus”",
@@ -115,14 +123,6 @@
   },
   {
    "v": "faz",
-   "y": 1966,
-   "n": "Giulia Gam",
-   "t": "Atriz da novela “Que Rei Sou Eu?”",
-   "p": "yt",
-   "i": "JGQ2nRFyh5M"
-  },
-  {
-   "v": "faz",
    "y": 2000,
    "n": "Larissa Manoela",
    "t": "Atriz de “Modo Avião”",
@@ -131,11 +131,11 @@
   },
   {
    "v": "há",
-   "y": 2025,
-   "n": "Brigitte Bardot",
-   "t": "Morreu, aos 91 anos, a atriz e cantora.",
+   "y": 1992,
+   "n": "Daniella Perez",
+   "t": "Morreu, aos 22 anos, a atriz da novela “De Corpo e Alma”.",
    "p": "yt",
-   "i": "6GQYdYlwXfw"
+   "i": "zIeOe81tVIQ"
   },
   {
    "v": "há",
@@ -147,11 +147,11 @@
   },
   {
    "v": "há",
-   "y": 1992,
-   "n": "Daniella Perez",
-   "t": "Morreu, aos 22 anos, a atriz da novela “De Corpo e Alma”.",
+   "y": 2025,
+   "n": "Brigitte Bardot",
+   "t": "Morreu, aos 91 anos, a atriz e cantora.",
    "p": "yt",
-   "i": "zIeOe81tVIQ"
+   "i": "6GQYdYlwXfw"
   }
  ],
  "post": "Tem “Touch Me”, dos Doors, Lemmy Kilmister, The Rev e Stan Lee nas datas de hoje."

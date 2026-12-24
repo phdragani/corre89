@@ -10,6 +10,14 @@
  ],
  "itens": [
   {
+   "v": "faz",
+   "y": 1942,
+   "n": "Andy Summers",
+   "t": "Guitarrista do Police",
+   "p": "yt",
+   "i": "OMOGaugKpzs"
+  },
+  {
    "v": "faria",
    "y": 1947,
    "n": "Rita Lee",
@@ -19,27 +27,11 @@
   },
   {
    "v": "faz",
-   "y": 1942,
-   "n": "Andy Summers",
-   "t": "Guitarrista do Police",
-   "p": "yt",
-   "i": "OMOGaugKpzs"
-  },
-  {
-   "v": "faz",
    "y": 1951,
    "n": "Tom Hamilton",
    "t": "Baixista do Aerosmith",
    "p": "yt",
    "i": "82cJgPXU-ik"
-  },
-  {
-   "v": "faz",
-   "y": 1963,
-   "n": "Scott Ian",
-   "t": "Guitarrista do Anthrax",
-   "p": "yt",
-   "i": "uGHsxMqpL0c"
   },
   {
    "v": "faria",
@@ -58,12 +50,20 @@
    "i": "_dHK6hLNTAI"
   },
   {
+   "v": "faz",
+   "y": 1963,
+   "n": "Scott Ian",
+   "t": "Guitarrista do Anthrax",
+   "p": "yt",
+   "i": "uGHsxMqpL0c"
+  },
+  {
    "v": "há",
-   "y": 1966,
-   "n": "“I’m A Believer”",
-   "t": "O single dos Monkees chegou ao topo da parada americana.",
-   "p": "sp",
-   "i": "track/1CSLeVCXmetBh8IkTPMFdL"
+   "y": 2004,
+   "n": "Roger Daltrey",
+   "t": "O vocal do The Who foi nomeado Comandante do Império Britânico pela rainha Elizabeth II.",
+   "p": "yt",
+   "i": "Gu9HhYv0C7E"
   },
   {
    "v": "há",
@@ -75,11 +75,11 @@
   },
   {
    "v": "há",
-   "y": 2004,
-   "n": "Roger Daltrey",
-   "t": "O vocal do The Who foi nomeado Comandante do Império Britânico pela rainha Elizabeth II.",
-   "p": "yt",
-   "i": "Gu9HhYv0C7E"
+   "y": 1966,
+   "n": "“I’m A Believer”",
+   "t": "O single dos Monkees chegou ao topo da parada americana.",
+   "p": "sp",
+   "i": "track/1CSLeVCXmetBh8IkTPMFdL"
   },
   {
    "v": "há",
