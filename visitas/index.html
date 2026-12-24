@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de visitas – Corre 89</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light}*{box-sizing:border-box;margin:0}body{background:#f3f1ee;color:#161616;font:400 16px/1.4 Poppins,sans-serif}
+header{background:#C01528;padding:20px 16px 62px;text-align:center}header img{width:230px;height:auto;margin-left:-20px}header p{color:#fff;font-weight:600;margin-top:2px}
+main{max-width:1000px;margin:-44px auto 40px;padding:0 14px;display:grid;gap:14px}
+.t{display:grid;grid-template-columns:repeat(4,1fr);background:#111;border-radius:14px;padding:5px;gap:4px}.t button{font:600 15px Poppins,sans-serif;min-height:44px;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer}.t button[aria-pressed=true]{background:#F1B30C;color:#111}button:focus-visible{outline:3px solid #0399C9;outline-offset:2px}
+.c{background:#fff;border-radius:16px;padding:18px}.k{display:grid;grid-template-columns:1fr 1fr;gap:14px}.k b{display:block;font:400 54px/1.1 Anton,sans-serif}.k span,.n{color:#5b5b5b;font-size:14px}
+h2{font:400 22px/1.2 Anton,sans-serif;letter-spacing:.01em;margin-bottom:12px}.g{display:grid;gap:14px}@media(min-width:800px){.g{grid-template-columns:1fr 1fr;align-items:start}}
+.r{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-bottom:12px}.r:last-child{margin:0}.r a{color:inherit;text-decoration:none}.r b{font-variant-numeric:tabular-nums}.r i{grid-column:1/-1;height:10px;border-radius:5px;background:#eceae6;overflow:hidden}.r i:before{content:"";display:block;height:100%;width:var(--w);background:var(--c,#C01528);border-radius:5px}
+.d{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:190px;align-items:end;text-align:center;font-size:13px}.d div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.d i{background:#0399C9;border-radius:6px 6px 0 0;min-height:3px;height:var(--h)}.d .h i{background:#C01528}.d b{font-size:15px}
+.e{background:#fff3cd;border-radius:12px;padding:14px;display:none}.z .c{opacity:.45}[hidden]{display:none!important}#lk{grid-column:1/-1}#lk ol{padding-left:20px;margin:0 0 14px}#lk li{margin-bottom:8px}#lk a{color:#C01528;font-weight:600}#lk input{width:100%;font:16px Poppins,sans-serif;padding:12px;border:2px solid #111;border-radius:10px;margin:6px 0 10px}.bt{font:600 16px Poppins,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#C01528;color:#fff;cursor:pointer}#sair{background:none;border:0;padding:8px 0;font:600 14px Poppins,sans-serif;color:#5b5b5b;text-decoration:underline;cursor:pointer}</style></head>
+<body><header><img src="../logo-ph.png" width="900" height="300" alt="Corre 89 com PH Dragani"><p>Painel de visitas</p></header>
+<main><form class="c" id="lk" hidden><h2>Conecte o contador (só na primeira vez)</h2><ol><li>Abra as <a href="https://corre89.goatcounter.com/user/api" target="_blank" rel="noopener">chaves do GoatCounter</a> e entre na sua conta.</li><li>Crie uma chave com o nome "Painel" e marque só a permissão de ler estatísticas ("Read statistics").</li><li>Copie a chave e cole aqui.</li></ol><label for="ch">Chave</label><input id="ch" type="password" autocomplete="off" required><button class="bt">Conectar</button><p class="n" style="margin-top:10px">A chave fica guardada só neste aparelho. Sem ela, ninguém vê os números.</p></form><div id="pn" style="display:contents"><div class="t" role="group" aria-label="Período"><button data-p="1">Hoje</button><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="0">Tudo</button></div>
+<div class="e" role="alert"></div><div class="k"><div class="c"><b id="v">–</b><span>visitas</span></div><div class="c"><b id="q">–</b><span>cliques nos aplicativos</span></div></div>
+<section class="c"><h2>Últimos 7 dias</h2><div class="d" id="d"></div><p class="n" style="margin-top:10px">Visitas às páginas, sem contar os cliques.</p></section>
+<div class="g"><section class="c"><h2>Páginas mais vistas</h2><div id="pg"></div></section><section class="c"><h2>Aplicativos mais clicados</h2><div id="ap"></div></section></div>
+<section class="c"><h2>Livrão, dia a dia</h2><div id="lv"></div></section><div><p class="n" id="at" aria-live="polite"></p><button id="sair" type="button">Desconectar este aparelho</button></div></div></main>
+<script>
+const W='https://phdragani.github.io/corre89',$=i=>document.getElementById(i);
+const PG=[['/','Todas as paradas'],['/active-eua','Active Rock EUA (segunda)'],['/alternative-eua','Alternative Rock EUA (terça)'],['/active-canada','Active Rock Canadá (quarta)'],['/alternative-canada','Alternative Rock Canadá (quinta)'],['/novidades','Novidades (sexta)'],['/ao-vivo','Ao vivo']];
+const AP=[['sp','Spotify','#1DB954'],['yt','YouTube','#F00'],['dz','Deezer','#A238FF'],['am','Amazon Music','#00A8E1'],['td','Tidal','#111'],['ap','Apple Music','#FA243C']];
+const dia=n=>new Date(Date.now()-n*864e5).toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fmt=n=>n.toLocaleString('pt-BR');
+let dados={},em='',per=7;
+const barra=(n,v,m,c,h)=>`<div class="r"><span>${h?`<a href="${h}" target="_blank" rel="noopener">${n}</a>`:n}</span><b>${fmt(v)}</b><i style="--w:${m?v/m*100:0}%${c?';--c:'+c:''}"></i></div>`;
+const lista=(id,L)=>{const m=Math.max(...L.map(x=>x[1]),0);$(id).innerHTML=L.length?L.map(x=>barra(x[0],x[1],m,x[2],x[3])).join(''):'<p class="n">Nada neste período.</p>'};
+const aviso=t=>{const e=document.querySelector('.e');e.style.display=t?'block':'none';e.textContent=t};
+function ver(){document.querySelectorAll('.t button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p==per));
+ const ini=per?dia(per-1):'',T={},so=x=>x.reduce((s,y)=>s+y[1],0),or=x=>x.sort((m,n)=>n[1]-m[1]);
+ for(const d in dados)if(d>=ini)for(const k in dados[d])T[k]=(T[k]||0)+(+dados[d][k]||0);
+ const pg=PG.map(([u,n])=>[n,T[u]||0,'',W+(u=='/'?'':u)+'/']),lv=Object.keys(T).filter(k=>/^\/livrao\/\d{4}$/.test(k)).map(k=>{const s=k.slice(8);return[s.slice(0,2)+'/'+s.slice(2),T[k],'#F1B30C',W+'/livrao/'+s+'/']});
+ const ap=AP.map(([k,n,c])=>[n,Object.keys(T).filter(x=>x.startsWith('c:')&&x.endsWith('/'+k)).reduce((s,x)=>s+T[x],0),c]);
+ pg.push(['Livrão (todos os dias)',so(lv),'#F1B30C']);$('v').textContent=fmt(so(pg));$('q').textContent=fmt(so(ap));lista('pg',or(pg));lista('ap',or(ap));lista('lv',or(lv));
+ const d=[6,5,4,3,2,1,0].map(n=>{const t=dia(n),o=dados[t]||{};return[t,Object.keys(o).filter(k=>k[0]=='/').reduce((s,k)=>s+(+o[k]||0),0)]}),m=Math.max(...d.map(x=>x[1]),1);
+ $('d').innerHTML=d.map(([t,v],i)=>`<div class="${i==6?'h':''}"><b>${fmt(v)}</b><i style="--h:${v/m*70}%"></i><span>${i==6?'hoje':t.slice(8)+'/'+t.slice(5,7)}</span></div>`).join('');
+ $('at').textContent=em?'Atualizado às '+em+'. O painel se atualiza sozinho a cada minuto. O contador começou em 22/12/2026; Livrão e Ao vivo, em 24/12/2026.':''}
+document.querySelectorAll('.t button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;ver()});ver();
+const API='https://corre89.goatcounter.com/api/v0/stats/hits',K='corre89-visitas';let chave='';try{chave=localStorage.getItem(K)||''}catch(_){}
+const tela=()=>{$('lk').hidden=!!chave;$('pn').style.display=chave?'contents':'none'};
+function largar(t){chave='';try{localStorage.removeItem(K)}catch(_){}dados={};em='';tela();const e=document.querySelector('.e');$('lk').before(e);aviso(t||'')}
+let lendo=false;async function ler(){if(!chave||lendo)return;lendo=true;const m=document.querySelector('main');if(!em)m.classList.add('z');
+ try{const D={},fim=new Date(Math.ceil(Date.now()/36e5)*36e5).toISOString(),fora=[];
+  for(let k=0;k<20;k++){const q=new URLSearchParams({start:'2026-12-22T00:00:00Z',end:fim,daily:'true',limit:'100'});fora.forEach(x=>q.append('exclude_paths',x));
+   const r=await fetch(API+'?'+q,{headers:{Authorization:'Bearer '+chave},signal:AbortSignal.timeout(20000)});
+   if(r.status==401||r.status==403){largar('O GoatCounter não aceitou a chave. Confira se copiou inteira e se marcou "Read statistics".');return}
+   if(r.status==204)throw Error('bloq');if(r.status==429){await new Promise(z=>setTimeout(z,1500));continue}if(!r.ok)throw Error(r.status);
+   const J=await r.json(),H=J.hits||[];H.forEach(h=>{fora.push(h.path_id);let p=h.path.replace(/^\/corre89/,'').replace(/\/index\.html$/,'').replace(/^clique\//,'c:').replace(/\/$/,'')||'/';if(p[0]!='/'&&!p.startsWith('c:'))p='/'+p;(h.stats||[]).forEach(t=>{const n=t.daily||(t.hourly||[]).reduce((a,b)=>a+b,0);if(n){const d=t.day.slice(0,10);(D[d]=D[d]||{})[p]=(D[d][p]||0)+n}})});
+   if(!J.more||!H.length)break;await new Promise(z=>setTimeout(z,300))}
+  dados=D;em=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});aviso('');ver()}
+ catch(x){aviso(x.message=='bloq'||x instanceof TypeError?'O navegador bloqueou o contador. Desligue o bloqueador de anúncios nesta página ou confira a internet.':'Não consegui ler os números agora. Tento de novo em um minuto.')}
+ finally{lendo=false;m.classList.remove('z')}}
+$('lk').onsubmit=e=>{e.preventDefault();chave=$('ch').value.trim();$('ch').value='';if(!chave)return;try{localStorage.setItem(K,chave)}catch(_){}aviso('');tela();ler()};
+$('sair').onclick=()=>largar();tela();ler();setInterval(()=>{if(!document.hidden)ler()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ler()});
+</script></body></html>
