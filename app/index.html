@@ -32,10 +32,10 @@ async function ir(v,f){document.querySelectorAll('nav button').forEach(b=>b.setA
  if(v=='paradas'){const u=f||'../';if($('paradas').getAttribute('src')!=u)$('paradas').src=u}
  if(v=='livrao'){let d=SP(),k,o=null;for(let i=0;i<7&&!o;i++){k=ddmm(d);o=cache[k]||(cache[k]=await js('../livrao/dias/'+k+'.json'));if(o&&o.ano!=d.getFullYear())o=null;if(!o)d.setDate(d.getDate()-1)}
   const u=o?'../livrao/'+k+'/':'';if($('livrao').dataset.u!=u){$('livrao').dataset.u=u;$('livrao').innerHTML=u?`<iframe src="${u}" title="Livrão do Corre 89" allow="autoplay; encrypted-media; fullscreen" style="border:0;width:100%;height:100%"></iframe>`:'<div class="v"><p>O Livrão ainda não está pronto.</p></div>'}}}
-let dmp=null,ytp=null,volta=false,vez=0;
+let dmp=null,ytp=null,volta=false,pausou=false,vez=0;
 const api=()=>window.YT&&YT.Player?Promise.resolve():new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const k=document.createElement('script');k.src='https://www.youtube.com/iframe_api';k.onerror=no;document.head.append(k);setTimeout(no,8000)});
-async function calar(){if(volta||!dmp)return;try{const s=await dmp.getState();if(!s.playerIsMuted){volta=true;dmp.setMute(true)}}catch(_){}}
-function voltar(){if(volta&&dmp){volta=false;dmp.setMute(false)}}
+async function calar(){if(volta||!dmp)return;try{const s=await dmp.getState();if(!s.playerIsMuted){volta=true;dmp.setMute(true);dmp.setVolume(0);await new Promise(k=>setTimeout(k,900));if(volta&&!(await dmp.getState()).playerIsMuted){pausou=true;dmp.pause()}}}catch(_){}}
+function voltar(){if(volta&&dmp){volta=false;dmp.setVolume(1);dmp.setMute(false);if(pausou){pausou=false;dmp.play()}}}
 function parar(){vez++;if(ytp){try{ytp.destroy()}catch(_){}ytp=null}document.querySelector('.yt').innerHTML='<div id="yt"></div>';voltar()}
 async function video(y,t,x){parar();const eu=vez;$('vt').textContent=t;$('vx').textContent=x;$('vl').href='https://www.youtube.com/watch?v='+y;$('ve').hidden=true;
  ['agora','paradas','livrao','insta'].forEach(q=>$(q).hidden=true);$('vid').hidden=false;$('vid').scrollTop=0;if(history.state!='vid')history.pushState('vid','');calar();
