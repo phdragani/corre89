@@ -26,8 +26,15 @@ const TESTE=/[?&]teste/.test(location.search);let ult='';async function feed(){c
   const c=(y?`<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy">`:'')+`<div><small>${esc(x.h.replace(':','h'))}</small><b>${esc(x.t)}</b>${esc(x.x)}${u?`<br><u>${y?'Ver o vídeo':'Abrir'}</u>`:''}</div>`;
   return y?`<button class="c" data-y="${y}" data-t="${esc(x.t)}" data-x="${esc(x.x)}">${c}</button>`:u?`<a class="c" href="${esc(u)}" target="_blank" rel="noopener">${c}</a>`:`<div class="c" style="padding:0">${c}</div>`}).join(''):'<div class="c" style="padding:0"><div>As notícias entram aqui durante o programa, de segunda a sexta, das 14h às 17h.</div></div>';
  if(H!=ult){ult=H;$('feed').innerHTML=H}}
-async function ir(v,f){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==v));['agora','paradas','livrao','insta','vid'].forEach(x=>$(x).hidden=x!=v);if(v!='vid')parar();
- if(v=='paradas'){const u=f||'../';if($('paradas').getAttribute('src')!=u)$('paradas').src=u}
+let aba='',autoAba='',faixa=null;
+// 14h40: Paradas; 15h13: volta; 15h40: Livrão; 16h13: volta
+const quadro=()=>{const n=SP(),h=hm(n);return n.getDay()%6==0||h<'14:00'||h>='17:00'?'':h>='14:40'&&h<'15:13'?'paradas':h>='15:40'&&h<'16:13'?'livrao':'agora'};
+function programa(){const q=quadro();if(q===faixa||!$('vid').hidden)return;const antes=faixa;faixa=q;
+ if(q=='paradas'||q=='livrao'){ir(q);autoAba=q}
+ else if(antes===null)ir('agora');
+ else if(q=='agora'&&autoAba&&autoAba==aba&&document.activeElement?.tagName!='IFRAME')ir('agora')}
+async function ir(v,f){aba=v;autoAba='';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==v));['agora','paradas','livrao','insta','vid'].forEach(x=>$(x).hidden=x!=v);if(v!='vid')parar();
+ if(v=='paradas'){const w=['','active-eua','alternative-eua','active-canada','alternative-canada','novidades',''][SP().getDay()],u=w?'../'+w+'/':'../';if($('paradas').getAttribute('src')!=u||f)$('paradas').src=u}
  if(v=='livrao'){let d=SP(),k,o=null;for(let i=0;i<7&&!o;i++){k=ddmm(d);o=cache[k]||(cache[k]=await js('../livrao/dias/'+k+'.json'));if(o&&o.ano!=d.getFullYear())o=null;if(!o)d.setDate(d.getDate()-1)}
   const u=o?'../livrao/'+k+'/':'';if($('livrao').dataset.u!=u){$('livrao').dataset.u=u;$('livrao').innerHTML=u?`<iframe src="${u}" title="Livrão do Corre 89" allow="autoplay; encrypted-media; fullscreen" style="border:0;width:100%;height:100%"></iframe>`:'<div class="v"><p>O Livrão ainda não está pronto.</p></div>'}}}
 let dmp=null,ytp=null,volta=false,pausou=false,vez=0;
@@ -39,8 +46,8 @@ async function video(y,t,x){parar();const eu=vez;$('vt').textContent=t;$('vx').t
  ['agora','paradas','livrao','insta'].forEach(q=>$(q).hidden=true);$('vid').hidden=false;$('vid').scrollTop=0;if(history.state!='vid')history.pushState('vid','');calar();
  try{await api();if(eu!=vez)return;ytp=new YT.Player('yt',{videoId:y,playerVars:{autoplay:1,playsinline:1,rel:0},events:{onStateChange:e=>{if(eu!=vez)return;if(e.data==1)calar();if(e.data==0)voltar()},onError:()=>{if(eu==vez){$('ve').hidden=false;voltar()}}}})}catch(_){if(eu==vez)document.querySelector('.yt').innerHTML='<iframe src="https://www.youtube.com/embed/'+y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo"></iframe>'}}
 addEventListener('popstate',()=>{if(!$('vid').hidden)ir('agora')});$('fechar').onclick=()=>{ir('agora');if(history.state=='vid')history.back()};
-document.addEventListener('click',e=>{const q=e.target.closest('[data-y]');if(q)return video(q.dataset.y,q.dataset.t,q.dataset.x);const b=e.target.closest('[data-v],[data-ir]');if(b)ir(b.dataset.v||b.dataset.ir,b.dataset.f)});
-$('fechar').blur();estado();ir('agora');feed();setInterval(()=>{estado();if(!document.hidden)feed()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){estado();feed()}});
+document.addEventListener('click',e=>{const q=e.target.closest('[data-y]');if(q)return video(q.dataset.y,q.dataset.t,q.dataset.x);const b=e.target.closest('[data-v]');if(b)ir(b.dataset.v,b.dataset.v==aba)});
+estado();programa();feed();setInterval(()=>{if(!document.hidden)programa()},5e3);setInterval(()=>{estado();if(!document.hidden)feed()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){estado();programa();feed()}});
 const reserva=()=>{if(!$('tv').querySelector('iframe'))$('dm').innerHTML='<iframe src="https://geo.dailymotion.com/player/x1ll9a.html?video=x7wjrui&mute=true" title="89 A Rádio Rock ao vivo" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>'};
 const sc=document.createElement('script');sc.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';sc.onerror=reserva;sc.onload=()=>dailymotion.createPlayer('dm',{video:'x7wjrui',params:{mute:true}}).then(p=>{dmp=p;$('som').hidden=false;$('som').onclick=()=>{p.setMute(false);p.setVolume(1);p.play();$('som').hidden=true};p.on(dailymotion.events.PLAYER_VOLUMECHANGE,s=>{$('som').hidden=!s.playerIsMuted||volta})}).catch(reserva);document.head.append(sc);setTimeout(reserva,9000);
 (function(){try{if(navigator.webdriver)return;var u='https://corre89.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(_){}})();
