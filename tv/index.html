@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d0d0d">
+<title>Corre 89 na TV</title><link rel="icon" href="../app/icone-192.png">
+<!-- Página para o navegador da TV (Samsung, LG etc.). O navegador da TV é antigo: nada de async, ?., ??, clamp(), gap em flex ou inset aqui. -->
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2")}
+@font-face{font-family:Poppins;src:url(poppins.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Poppins;src:url(poppins-b.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d0d0d;color:#fff;font:500 1.55vw/1.35 Poppins,Arial,sans-serif}
+#v{position:absolute;left:0;top:0;width:82vw;height:46.125vw;max-height:82vh;background:#000}
+#v iframe,#dm{position:absolute;left:0;top:0;width:100%!important;height:100%!important;border:0}
+#d{position:absolute;right:0;top:0;width:18vw;height:46.125vw;max-height:82vh;background:#c01528;padding:2vh 1.4vw;text-align:center}
+#d img{display:block;margin:0 auto}
+#d .a{width:13.6vw;margin-top:.6vh}#d .r{width:8vw;margin-top:2vh}
+#q{position:absolute;left:0;right:0;bottom:2vh}
+#q img{width:11vw;height:11vw;border-radius:.6vw;background:#fff}
+#q p{font-size:1.25vw;line-height:1.3;margin-top:1vh;font-weight:700}
+button{display:block;width:100%;border:.25vw solid transparent;border-radius:.8vw;background:#fff;color:#111;font:700 1.45vw/1.2 Poppins,Arial,sans-serif;padding:1.3vh .4vw;margin-top:1.4vh;cursor:pointer}
+#s{background:#f1b30c;margin-top:2.4vh}
+button:focus,button:hover{outline:none;border-color:#111;box-shadow:0 0 0 .3vw #fff}
+#b{position:absolute;left:0;right:0;bottom:0;top:46.125vw;background:#161616;border-top:.5vh solid #f1b30c;display:flex;align-items:center;padding:0 1.6vw}
+#c{flex:none;width:11.5vh;height:11.5vh;border-radius:.6vw;object-fit:cover;background:#2a2a2a}
+#c.x{object-fit:contain;padding:1.2vh}
+#m{flex:none;width:25vw;margin-left:1.3vw;overflow:hidden}
+#m small,#n small{display:block;color:#f1b30c;font-size:1.15vw;font-weight:700}
+#m b{display:block;font:400 2.15vw/1.2 Anton,Impact,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#m span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#n{flex:1;min-width:0;margin-left:1.8vw;padding-left:1.8vw;border-left:.15vw solid #444;transition:opacity .5s}
+#n b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font:400 2.15vw/1.2 Anton,Impact,sans-serif}
+#n span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.4vw;line-height:1.35}
+/* janela mais baixa que 16:9 (o navegador da TV mostra a barra de endereço) */
+.baixa #v,.baixa #d{height:82vh}.baixa #b{top:82vh}
+.cheia #v{width:100vw;height:100vh;max-height:none;z-index:5}
+</style></head>
+<body><div id="v"><div id="dm"></div></div>
+<div id="d"><img class="a" src="../logo-ph.png" alt="Corre 89 com PH Dragani"><img class="r" src="../logo89.png" alt="89 A Rádio Rock"><button id="s" type="button" hidden>Ligar o som</button><button id="t" type="button">Tela cheia</button><div id="q"><img src="qr.svg" alt="QR code do app do Corre 89"><p>Aponte o celular<br>e abra o app</p></div></div>
+<div id="b"><img id="c" class="x" src="../logo89.png" alt=""><div id="m"><small id="m0">No ar agora</small><b id="m1">Rock ao vivo</b><span id="m2"></span></div><div id="n"><small id="n0"></small><b id="n1"></b><span id="n2"></span></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},z=function(n){return(n<10?'0':'')+n};
+function sp(){var d=new Date(Date.now()-108e5);return{d:d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate()),h:z(d.getUTCHours())+':'+z(d.getUTCMinutes()),w:d.getUTCDay()}}
+function noAr(){var n=sp();return n.w>0&&n.w<6&&n.h>='14:00'&&n.h<'17:00'}
+function js(u,f){var x=new XMLHttpRequest(),k=0,g=function(j){if(!k){k=1;f(j)}};x.open('GET',u+(u.indexOf('?')<0?'?':'&')+'_='+Date.now());x.timeout=9e3;x.onload=function(){var j=null;try{if(x.status==200)j=JSON.parse(x.responseText)}catch(e){}g(j)};x.onerror=x.ontimeout=function(){g(null)};x.send()}
+function tam(){document.documentElement.className=(innerWidth/innerHeight>1.79?'baixa ':'')+(cheia?'cheia':'')}
+var cheia=false;addEventListener('resize',tam);tam();
+
+// música no ar
+var nomes={};js('../app/nomes.json',function(j){nomes=j||{}});
+function banda(a){a=a||'';var k=a;try{k=a.normalize('NFD')}catch(e){}k=k.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');return nomes.hasOwnProperty(k)?nomes[k]:a}
+function musica(){js('https://corre89-agora.phdragani.workers.dev/',function(j){
+ if(j&&!j.erro){var t=j.ok&&j.musica,p=noAr(),c=/^https:\/\//.test(j.capa||'')?j.capa:'../logo89.png';
+  $('m0').textContent=t?'Tocando agora':'No ar agora';$('m1').textContent=t?j.musica:p?'Corre 89':j.quem||'Rock ao vivo';$('m2').textContent=t?banda(j.artista):p?'Com PH Dragani, até as 17h':'89 A Rádio Rock';
+  if($('c').getAttribute('src')!=c)$('c').src=c;$('c').className=c.charAt(0)=='.'?'x':''}
+ setTimeout(musica,j?15e3:6e4)})}
+$('c').onerror=function(){this.onerror=null;this.className='x';this.src='../logo89.png'};musica();
+
+// manchetes do programa: as mesmas do app (feed.json + roteiro ao vivo); fora dele, avisos fixos
+var L=[],pos=-1,rot=null,F=[['Corre 89','DE SEGUNDA A SEXTA, DAS 14H ÀS 17H','Com PH Dragani, ao vivo na 89 A Rádio Rock.'],['Promoções','WHATSAPP DA 89: 11 98921-5989','Mande sua mensagem e participe das promoções.'],['No celular','LEVE O CORRE 89 COM VOCÊ','Aponte a câmera para o QR code ou acesse phdragani.com.br/corre89']];
+function lista(){js('../app/feed.json',function(T){var n=sp();T=(T||[]).filter(function(x){return x.d==n.d});
+ if(n.w%6==0||n.h<'14:13'||n.h>='17:30'){L=[];return}
+ js('https://corre89-roteiro.phdragani.workers.dev/?d='+n.d,function(r){if(r&&r.ok&&r.n&&r.n.length!==undefined)rot=r;var o=[],R=rot;
+  if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(m){if(!m.fora)o.push([q.h,m.t,m.x])}else if(q.t&&q.s)o.push([q.h,q.t,q.x])});
+   T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x])})}
+  else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x])});
+  o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});L=o.slice(0,12).map(function(x){return['No programa, '+x[0].replace(':','h'),x[1],x[2]]})})})}
+lista();setInterval(lista,3e4);
+function gira(){var a=[],i;for(i=0;i<L.length;i++){a.push(L[i]);if(i%4==3)a.push(F[1+(i>>2)%2])}if(!L.length)a=F;pos=(pos+1)%a.length;var x=a[pos];$('n').style.opacity=0;setTimeout(function(){$('n0').textContent=x[0];$('n1').textContent=x[1]||'';$('n2').textContent=x[2]||'';$('n').style.opacity=1},pos<0?0:500)}
+gira();setInterval(gira,12e3);
+
+// vídeo ao vivo: sempre começa sem som (exigência dos navegadores); recarrega sozinho se travar
+var P=null,som=false,vez=0,ant=-1,par=0;
+function simples(){if($('v').getElementsByTagName('iframe').length)return;$('v').innerHTML='<div id="dm"><iframe src="https://geo.dailymotion.com/player/x1ll9a.html?video=x7wjrui&mute=true" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="89 A Rádio Rock ao vivo"></iframe></div>'}
+function abre(){P.setMute(false);P.setVolume(1);P.play()}
+function liga(){if(!window.dailymotion)return simples();var eu=++vez;if(P){try{P.destroy()}catch(e){}P=null}$('v').innerHTML='<div id="dm"></div>';ant=-1;par=0;
+ try{dailymotion.createPlayer('dm',{video:'x7wjrui',params:{mute:true}}).then(function(p){if(eu!=vez)return;P=p;if(som)abre();else{$('s').hidden=false;$('s').focus()}},function(){if(eu==vez)simples()})}catch(e){simples()}}
+$('s').onclick=function(){if(!P)return;som=true;abre();$('s').hidden=true;$('t').focus()};
+setInterval(function(){var p=P;if(!p)return;p.getState().then(function(s){if(p!=P||s.adIsPlaying)return;var m=!s.playerIsMuted;if(m!=som&&s.playerIsPlaying){som=m;$('s').hidden=m}
+ if(s.playerIsPlaying||s.playerIsBuffering)par=s.videoTime==ant?par+1:0;ant=s.videoTime;if(par>=5)liga()},function(){})},6e3);
+var k=document.createElement('script');k.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';k.onload=liga;k.onerror=simples;document.body.appendChild(k);setTimeout(function(){if(!P)simples()},12e3);
+
+// tela cheia: o vídeo cobre tudo; OK, seta ou Voltar no controle desfaz
+function tela(x,h){if(x==cheia)return;cheia=x;tam();if(x)try{history.pushState('cheia','')}catch(e){}else{if(!h&&history.state=='cheia')history.back();$('t').focus()}}
+$('t').onclick=function(){tela(true)};addEventListener('popstate',function(){tela(false,1)});
+document.addEventListener('keydown',function(e){var c=e.keyCode;if(cheia){if(c==13||c>=37&&c<=40||c==27||c==10009){e.preventDefault();tela(false)}return}
+ if(c>=37&&c<=40){var B=$('s').hidden?[$('t')]:[$('s'),$('t')],i=B.indexOf(document.activeElement);e.preventDefault();B[i<0?0:Math.max(0,Math.min(B.length-1,i+(c>38?1:-1)))].focus()}});
+$('t').focus();
+})();
+</script></body></html>
