@@ -82,7 +82,12 @@ setInterval(function(){var p=P;if(!p)return;p.getState().then(function(s){if(p!=
 var k=document.createElement('script');k.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';k.onload=liga;k.onerror=simples;document.body.appendChild(k);setTimeout(function(){if(!P)simples()},12e3);
 
 // tela cheia: o vídeo cobre tudo; OK, seta ou Voltar no controle desfaz
-function tela(x,h){if(x==cheia)return;cheia=x;tam();if(x)try{history.pushState('cheia','')}catch(e){}else{if(!h&&history.state=='cheia')history.back();$('t').focus()}}
+// pede a tela cheia do próprio navegador (some a barra de endereço); se a TV não tiver esse recurso, o vídeo cobre só a página
+var D=document,E=D.documentElement;function real(){return D.fullscreenElement||D.webkitFullscreenElement||D.webkitCurrentFullScreenElement}
+function pede(){var f=E.requestFullscreen||E.webkitRequestFullscreen||E.webkitRequestFullScreen;if(f)try{var r=f.call(E);if(r&&r['catch'])r['catch'](function(){})}catch(e){}}
+function sai(){var f=D.exitFullscreen||D.webkitExitFullscreen||D.webkitCancelFullScreen;if(f&&real())try{var r=f.call(D);if(r&&r['catch'])r['catch'](function(){})}catch(e){}}
+function mudou(){if(!real())tela(false)}D.addEventListener('fullscreenchange',mudou);D.addEventListener('webkitfullscreenchange',mudou);
+function tela(x,h){if(x==cheia)return;cheia=x;tam();if(x){pede();try{history.pushState('cheia','')}catch(e){}}else{sai();if(!h&&history.state=='cheia')history.back();$('t').focus()}}
 $('t').onclick=function(){tela(true)};addEventListener('popstate',function(){tela(false,1)});
 document.addEventListener('keydown',function(e){var c=e.keyCode;if(cheia){if(c==13||c>=37&&c<=40||c==27||c==10009){e.preventDefault();tela(false)}return}
  if(c>=37&&c<=40){var B=$('s').hidden?[$('t')]:[$('s'),$('t')],i=B.indexOf(document.activeElement);e.preventDefault();B[i<0?0:Math.max(0,Math.min(B.length-1,i+(c>38?1:-1)))].focus()}});
