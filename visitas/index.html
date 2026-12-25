@@ -18,7 +18,7 @@ h2{font:400 22px/1.2 Anton,sans-serif;letter-spacing:.01em;margin-bottom:12px}.g
 <section class="c"><h2>Livrão, dia a dia</h2><div id="lv"></div></section><div><p class="n" id="at" aria-live="polite"></p><button id="sair" type="button">Desconectar este aparelho</button></div></div></main>
 <script>
 const W='https://phdragani.github.io/corre89',$=i=>document.getElementById(i);
-const PG=[['/','Todas as paradas'],['/active-eua','Active Rock EUA (segunda)'],['/alternative-eua','Alternative Rock EUA (terça)'],['/active-canada','Active Rock Canadá (quarta)'],['/alternative-canada','Alternative Rock Canadá (quinta)'],['/novidades','Novidades (sexta)'],['/ao-vivo','Ao vivo']];
+const PG=[['/','Todas as paradas'],['/active-eua','Active Rock EUA (segunda)'],['/alternative-eua','Alternative Rock EUA (terça)'],['/active-canada','Active Rock Canadá (quarta)'],['/alternative-canada','Alternative Rock Canadá (quinta)'],['/novidades','Novidades (sexta)'],['/app','App'],['/ao-vivo','Ao vivo']];
 const AP=[['sp','Spotify','#1DB954'],['yt','YouTube','#F00'],['dz','Deezer','#A238FF'],['am','Amazon Music','#00A8E1'],['td','Tidal','#111'],['ap','Apple Music','#FA243C']];
 const dia=n=>new Date(Date.now()-n*864e5).toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fmt=n=>n.toLocaleString('pt-BR');
 let dados={},em='',per=7;
@@ -33,7 +33,7 @@ function ver(){document.querySelectorAll('.t button').forEach(b=>b.setAttribute(
  pg.push(['Livrão (todos os dias)',so(lv),'#F1B30C']);$('v').textContent=fmt(so(pg));$('q').textContent=fmt(so(ap));lista('pg',or(pg));lista('ap',or(ap));lista('lv',or(lv));
  const d=[6,5,4,3,2,1,0].map(n=>{const t=dia(n),o=dados[t]||{};return[t,Object.keys(o).filter(k=>k[0]=='/').reduce((s,k)=>s+(+o[k]||0),0)]}),m=Math.max(...d.map(x=>x[1]),1);
  $('d').innerHTML=d.map(([t,v],i)=>`<div class="${i==6?'h':''}"><b>${fmt(v)}</b><i style="--h:${v/m*70}%"></i><span>${i==6?'hoje':t.slice(8)+'/'+t.slice(5,7)}</span></div>`).join('');
- $('at').textContent=em?'Atualizado às '+em+'. O painel se atualiza sozinho a cada minuto. O contador começou em 22/12/2026; Livrão e Ao vivo, em 24/12/2026.':''}
+ $('at').textContent=em?'Atualizado às '+em+'. O painel se atualiza sozinho a cada minuto. O contador começou em 22/12/2026; App, Livrão e Ao vivo, em 24/12/2026.':''}
 document.querySelectorAll('.t button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;ver()});ver();
 const API='https://corre89.goatcounter.com/api/v0/stats/hits',K='corre89-visitas';let chave='';try{chave=localStorage.getItem(K)||''}catch(_){}
 const tela=()=>{$('lk').hidden=!!chave;$('pn').style.display=chave?'contents':'none'};
