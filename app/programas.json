@@ -2,7 +2,6 @@
 {
 "d": "2026-12-25",
 "n": [],
-"g": 1,
 "c": [
 {
 "n": "Dr. Thiago Cosentine",
@@ -43,27 +42,36 @@
 "p": {
 "n": "Novidades da semana",
 "t": [
-"Imagine Dragons, Lil Baby – Don't Forget Where You Came From (feat. Lil Baby)",
-"Dexter and The Moonrocks, Avery Anna – Why Don’t You Say So (feat. Avery Anna)",
+"Imagine Dragons & Lil Baby – Don't Forget Where You Came From",
+"Dexter and the Moonrocks – Why Don't You Say So",
 "Slayyyter – brand new chanel$"
 ],
 "z": "6a2f74ce3b"
 },
-"l": "2512"
+"l": "2512",
+"g": 1
 },
 {
 "d": "2026-12-24",
 "n": [],
-"g": 1,
 "c": [],
-"l": "2412"
+"l": "2412",
+"g": 1,
+"p": {
+"n": "Alternative Rock Canadá",
+"t": [
+"Justice – Flower In A Hurricane",
+"Ruby Waters – GET A GRIP",
+"Royal Foundry – WOW"
+]
+}
 },
 {
 "d": "2026-12-18",
 "n": [
 {
 "h": "14:13",
-"t": "SEX PISTOLS",
+"t": "SEX PISTOLS CANCELAM OS ÚLTIMOS SHOWS EM LONDRES",
 "x": "Os Sex Pistols cancelaram os dois últimos shows com Frank Carter, em Londres: hoje, no O2 Academy Brixton, e domingo (20), no Eventim Apollo, em Hammersmith.",
 "u": ""
 },
@@ -81,7 +89,7 @@
 },
 {
 "h": "15:13",
-"t": "“WIND OF CHANGE”",
+"t": "CINEBIOGRAFIA DO SCORPIONS GANHA PRIMEIRO TEASER",
 "x": "Saiu o primeiro teaser de “Wind of Change”, a cinebiografia do Scorpions, dirigida por Alex Ranarivelo. Alexander Dreymon faz o guitarrista Rudolf Schenker, Ludwig Trepte é o vocalista Klaus Meine e Dominic West vive o empresário Doc McGhee.",
 "u": ""
 },
@@ -99,7 +107,7 @@
 },
 {
 "h": "16:40",
-"t": "“I'M THE CHARGE”",
+"t": "MICHAEL STIPE LANÇA SITE COM TRECHO DE MÚSICA",
 "x": "Michael Stipe, ex-vocalista do R.E.M., lançou ontem o site michaelstipe.com com um vídeo de pouco mais de um minuto, em que canta um trecho de “I'm The Charge”, música do seu primeiro disco solo.",
 "u": ""
 },
@@ -110,50 +118,56 @@
 "u": ""
 }
 ],
-"g": 1,
-"c": []
+"c": [],
+"p": {
+"n": "Novidades da semana",
+"t": [
+"Imagine Dragons & Lil Baby – Don't Forget Where You Came From",
+"Cigarettes @ Sunset – Gasoline",
+"Dexter and the Moonrocks – Why Don't You Say So"
+]
+}
 },
 {
 "d": "2026-12-17",
 "n": [
 {
 "h": "14:13",
-"t": "ALANIS MORISSETTE",
+"t": "ALANIS MORISSETTE ANUNCIA DATA EXTRA NO BRASIL",
 "x": "Alanis Morissette anunciou uma data extra no Brasil: 19 de novembro de 2027, no Nubank Parque, na turnê “Thank U, Brasil”, que marca os 30 anos da primeira apresentação dela no país. O show de 18 de novembro já esgotou.",
 "u": ""
 },
 {
 "h": "14:13",
-"t": "SEBASTIAN STAN",
+"t": "SEBASTIAN STAN VAI SER ZELENSKYY NO CINEMA",
 "x": "O ator Sebastian Stan vai interpretar o presidente da Ucrânia, Volodymyr Zelenskyy, em um filme dirigido por Craig Gillespie. O roteiro é de Rebecca Angelo e Lauren Schuker Blum, com base no livro “The Showman”, do jornalista Simon Shuster, da revista Time.",
 "u": ""
 },
 {
 "h": "16:13",
-"t": "RUSH",
+"t": "RUSH CANCELA BRASÍLIA E MUDA O LOCAL EM BH",
 "x": "O Rush cancelou o show de 4 de fevereiro de 2027, em Brasília, e o tirou da turnê; o motivo não foi informado. O show de 1º de fevereiro, em Belo Horizonte, continua, mas muda de local: sai do Estádio Mineirão e vai para a Esplanada do Mineirão.",
 "u": ""
 },
 {
 "h": "16:13",
-"t": "“UMA MENTE EXCEPCIONAL”",
+"t": "SAIU O TRAILER DA 3ª TEMPORADA DE “UMA MENTE EXCEPCIONAL”",
 "x": "Saiu o trailer da 3ª temporada de “Uma Mente Excepcional”, série com Kaitlin Olson e Daniel Sunjata. A estreia é em 5 de janeiro, na ABC, nos Estados Unidos. A pergunta central é quem atirou no capitão Wagner.",
 "u": ""
 },
 {
 "h": "16:40",
-"t": "STEVE JONES",
+"t": "STEVE JONES SAI DO HOSPITAL",
 "x": "Steve Jones, guitarrista do Sex Pistols, saiu do hospital e se diz pronto para voltar ao palco. Ele foi internado na terça-feira com problemas cardíacos, e os shows de Portsmouth e Bristol foram cancelados.",
 "u": ""
 },
 {
 "h": "16:40",
-"t": "AYRTON SENNA RACING DAY",
+"t": "AYRTON SENNA RACING DAY 2027 TEM DATA MARCADA",
 "x": "A Ayrton Senna Racing Day de 2027 já tem data: 1º de maio, no Autódromo de Interlagos. O participante escolhe um percurso de 1, 2 ou 3 voltas e corre ao lado do kartódromo onde Senna venceu a primeira corrida oficial.",
 "u": ""
 }
 ],
-"g": 1,
 "c": [
 {
 "n": "Julio Dotti",
@@ -162,49 +176,56 @@
 "c": "20261217.jpg",
 "h": "15:13"
 }
+],
+"p": {
+"n": "Alternative Rock Canadá",
+"t": [
+"Justice – Flower In A Hurricane",
+"Valley – Vending Machine",
+"Royal Foundry – WOW"
 ]
+}
 },
 {
 "d": "2026-12-16",
 "n": [
 {
 "h": "14:13",
-"t": "NEIL SANDERSON",
+"t": "BATERISTA DO THREE DAYS GRACE SE RECUPERA DE CIRURGIA",
 "x": "O baterista Neil Sanderson, do Three Days Grace, está se recuperando bem da cirurgia no bíceps do braço esquerdo. A atualização veio dos vocalistas Matt Walst e Adam Gontier, em entrevista à rádio KLOS, de Los Angeles.",
 "u": ""
 },
 {
 "h": "14:13",
-"t": "“O ESPÍRITO DO HÓQUEI”",
+"t": "NETFLIX DIVULGA TRAILER DE “O ESPÍRITO DO HÓQUEI”",
 "x": "A Netflix divulgou ontem o trailer da série “O Espírito do Hóquei”, com Michelle Monaghan como Harper Sullivan, uma viúva que assume o time de hóquei da escola depois da morte do marido, o treinador. A estreia é em 4 de fevereiro.",
 "u": ""
 },
 {
 "h": "16:13",
-"t": "SLIPKNOT",
+"t": "SLIPKNOT LANÇA CAMISETAS DE CADA INTEGRANTE",
 "x": "O Slipknot lançou camisetas com um modelo para cada um dos oito integrantes, e o músico mascarado que entrou no lugar de Craig Jones, em 2023, ganhou o nome oficial de “Samples”, apelido criado pelos fãs.",
 "u": ""
 },
 {
 "h": "16:13",
-"t": "“ENFIM SÓS”",
+"t": "NETFLIX DIVULGA TRAILER DE “ENFIM SÓS”",
 "x": "A Netflix divulgou hoje o trailer de “Enfim Sós”, nova série brasileira com Andrea Beltrão e Fabio Assunção. Eles vivem Marta e Alberto, um casal que troca a correria da cidade grande pela tranquilidade de Paraty, no Rio de Janeiro.",
 "u": ""
 },
 {
 "h": "16:40",
-"t": "STEVE JONES",
+"t": "STEVE JONES É INTERNADO NA INGLATERRA",
 "x": "Steve Jones, guitarrista dos Sex Pistols, foi levado a um hospital em Portsmouth, na Inglaterra, na noite de ontem. O show da banda no Portsmouth Guildhall foi cancelado cerca de 45 minutos antes do início, e os ingressos serão reembolsados.",
 "u": ""
 },
 {
 "h": "16:40",
-"t": "FIFA",
+"t": "AMÉRICA DO SUL GANHA VAGA EXTRA NA REPESCAGEM DA COPA DE 2030",
 "x": "A Fifa aprovou hoje uma vaga extra na repescagem mundial para a América do Sul, e a Copa do Mundo de 2030 pode ter até oito seleções sul-americanas. A decisão é do Conselho da Fifa.",
 "u": ""
 }
 ],
-"g": 1,
 "c": [
 {
 "n": "Dr. Thiago Cosentine",
@@ -213,14 +234,22 @@
 "c": "20261216.jpg",
 "h": "15:13"
 }
+],
+"p": {
+"n": "Active Rock Canadá",
+"t": [
+"Cage The Elephant – Beaches In Tennessee",
+"Shinedown – Young Again",
+"The Warning – Kerosene"
 ]
+}
 },
 {
 "d": "2026-12-15",
 "n": [
 {
 "h": "14:13",
-"t": "SOUL ASYLUM",
+"t": "SOUL ASYLUM VEM AO BRASIL EM 2027",
 "x": "O Soul Asylum anunciou um show único no Cine Joia, no bairro da Liberdade, no sábado, 19 de junho de 2027, às 19h. Será a primeira vinda do grupo ao país desde 2018, quando tocou no Tropical Butantã.",
 "u": ""
 },
@@ -232,7 +261,7 @@
 },
 {
 "h": "16:13",
-"t": "“PLANET OF FREE WILL GLOBAL TOUR 2027”",
+"t": "SANTANA ANUNCIA DOIS SHOWS NO BRASIL",
 "x": "Santana anunciou dois shows no Brasil com a turnê “Planet of Free Will Global Tour 2027”. As datas são 31 de agosto de 2027, no Nubank Parque, e 1º de setembro, no Qualistage, no Rio de Janeiro.",
 "u": ""
 },
@@ -244,18 +273,17 @@
 },
 {
 "h": "16:40",
-"t": "LEMMY",
+"t": "CINZAS DE LEMMY VÃO PARA UM BAR EM MELBOURNE",
 "x": "Parte das cinzas de Lemmy, do Motörhead, será instalada para sempre no Cherry Bar, em Melbourne, na Austrália. A cerimônia “Lemmy Forever” será no sábado, 9 de janeiro de 2027, quando o funeral do cantor completa 11 anos.",
 "u": ""
 },
 {
 "h": "16:40",
-"t": "“NÁRNIA: O SOBRINHO DO MAGO”",
+"t": "SAIU O NOVO TRAILER DE “NÁRNIA: O SOBRINHO DO MAGO”",
 "x": "A Netflix divulgou hoje o novo trailer de “Nárnia: O Sobrinho do Mago”, dirigido por Greta Gerwig. A prévia mostra as primeiras imagens de Aslan e deixa ouvir a voz dele pela primeira vez. O filme estreia nos cinemas brasileiros em 11 de fevereiro.",
 "u": ""
 }
 ],
-"g": 1,
 "c": [
 {
 "n": "Giovanna Baleeiro",
@@ -264,7 +292,15 @@
 "c": "20261215.jpg",
 "h": "15:13"
 }
+],
+"p": {
+"n": "Alternative Rock Estados Unidos",
+"t": [
+"Fall Out Boy – ACES",
+"Justice – Flower In A Hurricane",
+"The Paradox – I Kinda Like That"
 ]
+}
 },
 {
 "d": "2026-12-14",
@@ -277,7 +313,7 @@
 },
 {
 "h": "14:13",
-"t": "“O HOMEM DE SEIS MILHÕES DE DÓLARES”",
+"t": "MORRE LEE MAJORS, “O HOMEM DE SEIS MILHÕES DE DÓLARES”",
 "x": "O ator Lee Majors, astro de “O Homem de Seis Milhões de Dólares” e “Duro na Queda”, morreu no sábado, aos 87 anos. A esposa, Faith Majors, confirmou a morte à revista People e disse que ele morreu pacificamente. A causa não foi divulgada.",
 "u": ""
 },
@@ -289,13 +325,13 @@
 },
 {
 "h": "15:13",
-"t": "LUCAS PINHEIRO BRAATHEN",
+"t": "LUCAS PINHEIRO BRAATHEN VENCE DUAS PROVAS NA FRANÇA",
 "x": "Lucas Pinheiro Braathen venceu duas provas da Copa do Mundo de esqui alpino neste fim de semana, em Val d’Isère, na França. No sábado, ele ganhou o slalom gigante, e no domingo, o slalom.",
 "u": ""
 },
 {
 "h": "16:13",
-"t": "“ACÚSTICO MTV”",
+"t": "TITÃS ANUNCIAM TURNÊ DOS 30 ANOS DO “ACÚSTICO MTV”",
 "x": "Os Titãs anunciaram a turnê “Encontro Acústico 30 anos”, que celebra o disco “Acústico MTV”, de 1997. A estreia será em 7 de agosto de 2027, no Nubank Parque. Depois, o show passa por mais nove cidades, de Brasília a Porto Alegre.",
 "u": ""
 },
@@ -307,7 +343,7 @@
 },
 {
 "h": "16:40",
-"t": "DAVE KEUNING",
+"t": "MULHER DO GUITARRISTA DO THE KILLERS ESCAPA DE ASSALTO",
 "x": "A mulher do guitarrista Dave Keuning, do The Killers, pulou da janela do segundo andar com a filha bebê para escapar de assaltantes armados. O caso aconteceu na sexta-feira, na casa da família em Los Angeles.",
 "u": ""
 },
@@ -318,8 +354,15 @@
 "u": ""
 }
 ],
-"g": 1,
-"c": []
+"c": [],
+"p": {
+"n": "Active Rock Estados Unidos",
+"t": [
+"Three Days Grace – Dominate",
+"Staind – Ghosts",
+"Letdown. – Do It For The Love"
+]
+}
 },
 {
 "d": "2026-12-11",
@@ -332,7 +375,7 @@
 },
 {
 "h": "14:13",
-"t": "“THE SPOT”",
+"t": "SAIU O TRAILER DE “THE SPOT”",
 "x": "Claire Danes e Ewan McGregor são um casal com uma suspeita terrível na série “The Spot”, que ganhou trailer. Ela é uma cirurgiã que começa a achar que atropelou e matou uma criança. O marido, um professor, também passa a desconfiar.",
 "u": ""
 },
@@ -368,26 +411,19 @@
 },
 {
 "h": "16:40",
-"t": "“BONES”",
+"t": "DAVID BOREANAZ É O NOVO DETETIVE DE “ARQUIVO CONFIDENCIAL”",
 "x": "David Boreanaz, de “Bones” e “Angel”, é o novo detetive de “Arquivo Confidencial”! O remake da série dos anos 70 ganhou trailer ontem. Ele vive Jim Rockford, um homem que passou um tempo preso por um crime que não cometeu.",
 "u": ""
 }
 ],
-"g": 1,
-"c": []
-},
-{
-"d": "2026-12-10",
-"n": [],
-"g": 1,
-"c": [
-{
-"n": "Julio Dotti",
-"x": "Tem um detalhe na sua passada que ajeita o quadril, o tronco e até a cabeça. O professor Julio Dotti revela onde ele está.",
-"u": "https://www.instagram.com/reel/DgxxnI3vgLn/",
-"c": "20261210.jpg",
-"h": "15:13"
-}
+"c": [],
+"p": {
+"n": "Novidades da semana",
+"t": [
+"Deryck Whibley of Sum 41 – With Me (First Dance Version)",
+"Cigarettes @ Sunset – Gasoline",
+"Overtime Winner – Stick Taps (Victory)"
 ]
+}
 }
 ]

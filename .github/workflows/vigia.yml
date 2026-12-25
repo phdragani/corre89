@@ -1,0 +1,21 @@
+name: Vigia do Corre 89
+on:
+  schedule:
+    - cron: '11 16 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      opcoes:
+        description: '--ja roda no fim de semana; --teste força o e-mail'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  confere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright
+      - env:
+          OPCOES: ${{ inputs.opcoes }}
+        run: python3 app/vigia.py $OPCOES

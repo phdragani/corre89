@@ -26,7 +26,7 @@ def dia(d):
     else: N=[{'h':x['h'],'t':x['t'],'x':x['x'],'u':x.get('u') or ''} for x in F if not x.get('fora')]
     o={'d':s,'n':sorted(N,key=lambda x:x['h'])}
     C=[{**{k:x[k] for k in('n','x','u','c')},'h':'15:13'} for x in le('colunas.json',[]) if x['d']==s]
-    if s<='2027-01-01':
+    if s in le('reprises.json',{}):
         o['g']=1;C+=[{**{k:x[k] for k in('n','x','u','c')},'h':h} for x,h in zip(le('reprises.json',{}).get(s,[]),['14:13','14:40','15:13','16:13','16:40'])]
     o['c']=C
     if d==hoje():
