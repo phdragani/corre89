@@ -202,6 +202,10 @@ async function vigia(volta0){const p=dmp;if(!p||document.hidden){parou=0;return}
  if(anda||s&&!s.playerIsPlaying&&!s.playerIsBuffering){if(s.playerIsPlaying&&tAnt>0&&anda){espera=12e3;base=Math.min(base,Date.now()/1e3-t)}tocava=s.playerIsPlaying;tAnt=t;parou=0;return}
  if(!parou){parou=Date.now();mostraRL(4e3)}else if(Date.now()-parou>=espera){espera=Math.min(6e4,espera*2);ligaTV()}}
 setInterval(vigia,4e3);
+// abriu parado na capa: dá o play até começar; na 3ª tentativa recarrega o player (até 3 vezes). Depois que tocou, respeita a pausa da pessoa
+let inP=null,inN=0,inR=0;setInterval(async()=>{const p=dmp;if(!p||document.hidden||volta||soAudio||inP===p&&inN<0)return;if(inP!==p){inP=p;inN=0}let s;try{s=await p.getState()}catch(_){return}if(p!=dmp||volta||inN<0||s.adIsPlaying)return;
+ if(s.playerIsPlaying&&s.videoTime>0){inN=-1;inR=0;return}if(s.playerIsBuffering&&inN<2){inN+=.5;return}
+ if(++inN<3){if(!comSom)p.setMute(true);p.play()}else if(inR<3){inR++;ligaTV()}},3e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)foraEm=Date.now();else if(foraEm&&Date.now()-foraEm>6e3){foraEm=0;const n=ligando,v=()=>{if(n==ligando)vigia(true)};v();setTimeout(v,1500);setTimeout(v,4e3)}});
 const sc=document.createElement('script');sc.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';sc.onerror=reserva;sc.onload=ligaTV;document.head.append(sc);setTimeout(reserva,9000);
 (function(){try{if(navigator.webdriver)return;var u='https://corre89.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(_){}})();

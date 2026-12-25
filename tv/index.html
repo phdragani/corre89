@@ -104,6 +104,10 @@ setInterval(function(){var p=P;if(!p)return;p.getState().then(function(s){if(p!=
  if(s.playerIsPlaying||s.playerIsBuffering)par=s.videoTime==ant?par+1:0;ant=s.videoTime;if(par==2)engasgou(p);if(par>=5)liga()},function(){})},6e3);
 var k=document.createElement('script');k.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';k.onload=liga;k.onerror=simples;document.body.appendChild(k);setTimeout(function(){if(!P)simples()},12e3);
 
+// abriu parado na capa: dá o play até começar; na 3ª tentativa recarrega o player (até 4 vezes seguidas, depois 1 por minuto). Depois que tocou, respeita a pausa da pessoa
+var inP=null,inN=0,inR=0,inT=0;setInterval(function(){var p=P;if(!p||inP===p&&inN<0)return;if(inP!==p){inP=p;inN=0}p.getState().then(function(s){if(p!=P||inN<0)return;if(s.adIsPlaying)return;if(s.playerIsPlaying&&s.videoTime>0){inN=-1;inR=0;return}if(s.playerIsBuffering&&inN<2){inN+=.5;return}
+ if(++inN<3){if(!som)p.setMute(true);p.play();return}if(inR<4||Date.now()-inT>6e4){inR++;inT=Date.now();inN=0;liga()}},function(){})},3e3);
+
 // 1080p: o player só aceita o pedido depois de alguns segundos de vídeo, então pede de novo até ele confirmar. Engasgou duas vezes seguidas em 1080p, volta ao automático e tenta de novo em 10 min
 var hd=null,hdEm=0,fraco=0;setInterval(function(){var p=P;if(!p||hd==p||Date.now()<fraco)return;p.getState().then(function(s){if(p!=P||hd==p||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0)||(s.videoQualitiesList||[]).map(String).indexOf('1080')<0)return;if(String(s.videoQuality)=='1080'){hd=p;hdEm=Date.now();return}p.setQuality('1080')},function(){})},4e3);
 function engasgou(p){if(hd!=p||Date.now()-hdEm<2e4)return;hd=null;fraco=Date.now()+6e5;try{p.setQuality('default')}catch(e){}}
