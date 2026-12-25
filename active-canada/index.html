@@ -151,7 +151,7 @@ const I={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btns=p=>`<div class="btns">${Object.keys(I).map(k=>`<a class="${k}" data-pl="${p.id}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div>`;
-if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHTML=`<section class="pl solo"><p class="pick">Escolha seu aplicativo</p>${btns(p)}</section><a class="todas" href="https://phdragani.com.br/corre89/">Ver todas as paradas do Corre 89</a>`;}
+if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHTML=`<section class="pl solo"><p class="pick">Escolha seu aplicativo</p>${btns(p)}</section><a class="todas" href="https://phdragani.com.br/corre89/?paradas">Ver todas as paradas do Corre 89</a>`;}
 else document.getElementById('lista').innerHTML=P.map(p=>`<section class="pl${p.feat?' feat':''}" id="${p.id}">
 <span class="tag">${esc(p.tag)}</span><h2>${esc(p.nome)}</h2>
 <div class="btns">${Object.keys(I).map(k=>`<a class="${k}" data-pl="${p.id}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div></section>`).join('');

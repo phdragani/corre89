@@ -2,15 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- phdragani.com.br/corre89 é o endereço falado no ar e leva ao app (pedido do PH, 25/12/2026). A lista das paradas abre em /corre89/?paradas; o app e as tarefas das paradas leem os links (array P) deste arquivo. -->
+<script>if(!/[?&]paradas\b/.test(location.search))location.replace('app/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corre 89 – Playlists das paradas</title>
 <meta name="description" content="As playlists das paradas do Corre 89: Active Rock e Alternative dos EUA e do Canadá e as novidades que mais se destacaram. Ouça no seu aplicativo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Corre 89">
-<meta property="og:title" content="Corre 89 – Playlists das paradas">
-<meta property="og:description" content="As playlists das paradas do Corre 89: Active Rock e Alternative dos EUA e do Canadá e as novidades que mais se destacaram. Ouça no seu aplicativo.">
+<meta property="og:title" content="Corre 89 com PH Dragani: o app">
+<meta property="og:description" content="Assista e ouça ao vivo, de segunda a sexta, das 14h às 17h, na 89 A Rádio Rock.">
 <meta property="og:url" content="https://phdragani.com.br/corre89/">
-<meta property="og:image" content="https://phdragani.com.br/corre89/og/index-v4.jpg">
+<meta property="og:image" content="https://phdragani.com.br/corre89/og/app.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,7 +159,7 @@ const I={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btns=p=>`<div class="btns">${Object.keys(I).map(k=>`<a class="${k}" data-pl="${p.id}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div>`;
-if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHTML=`<section class="pl solo"><p class="pick">Escolha seu aplicativo</p>${btns(p)}</section><a class="todas" href="https://phdragani.com.br/corre89/">Ver todas as paradas do Corre 89</a>`;}
+if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHTML=`<section class="pl solo"><p class="pick">Escolha seu aplicativo</p>${btns(p)}</section><a class="todas" href="https://phdragani.com.br/corre89/?paradas">Ver todas as paradas do Corre 89</a>`;}
 else document.getElementById('lista').innerHTML=P.map(p=>`<section class="pl${p.feat?' feat':''}" id="${p.id}">
 <span class="tag">${esc(p.tag)}</span><h2>${esc(p.nome)}</h2>
 <div class="btns">${Object.keys(I).map(k=>`<a class="${k}" data-pl="${p.id}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div></section>`).join('');
