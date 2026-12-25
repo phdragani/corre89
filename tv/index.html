@@ -83,8 +83,8 @@ setInterval(function(){var p=P;if(!p)return;p.getState().then(function(s){if(p!=
  if(s.playerIsPlaying||s.playerIsBuffering)par=s.videoTime==ant?par+1:0;ant=s.videoTime;if(par==2)engasgou(p);if(par>=5)liga()},function(){})},6e3);
 var k=document.createElement('script');k.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';k.onload=liga;k.onerror=simples;document.body.appendChild(k);setTimeout(function(){if(!P)simples()},12e3);
 
-// 1080p: o player só aceita o pedido com o vídeo já tocando. Engasgou duas vezes seguidas em 1080p, volta ao automático e tenta de novo em 10 min
-var hd=null,hdEm=0,fraco=0;setInterval(function(){var p=P;if(!p||hd==p||Date.now()<fraco)return;p.getState().then(function(s){if(p!=P||hd==p||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0)||(s.videoQualitiesList||[]).map(String).indexOf('1080')<0)return;hd=p;hdEm=Date.now();if(String(s.videoQuality)!='1080')p.setQuality('1080')},function(){})},1500);
+// 1080p: o player só aceita o pedido depois de alguns segundos de vídeo, então pede de novo até ele confirmar. Engasgou duas vezes seguidas em 1080p, volta ao automático e tenta de novo em 10 min
+var hd=null,hdEm=0,fraco=0;setInterval(function(){var p=P;if(!p||hd==p||Date.now()<fraco)return;p.getState().then(function(s){if(p!=P||hd==p||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0)||(s.videoQualitiesList||[]).map(String).indexOf('1080')<0)return;if(String(s.videoQuality)=='1080'){hd=p;hdEm=Date.now();return}p.setQuality('1080')},function(){})},4e3);
 function engasgou(p){if(hd!=p||Date.now()-hdEm<2e4)return;hd=null;fraco=Date.now()+6e5;try{p.setQuality('default')}catch(e){}}
 
 // tela cheia: o vídeo cobre tudo; OK, seta ou Voltar no controle desfaz
