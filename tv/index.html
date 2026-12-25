@@ -34,13 +34,17 @@ button:focus,button:hover{outline:none;border-color:#111;box-shadow:0 0 0 .3vw #
 /* janela mais baixa que 16:9 (o navegador da TV mostra a barra de endereço) */
 .baixa #v,.baixa #d{height:82vh}.baixa #b{top:82vh}
 #av{position:absolute;z-index:6;left:50%;bottom:6vh;transform:translateX(-50%);background:rgba(0,0,0,.8);border-radius:1vw;padding:1.4vh 2vw;font-size:1.9vw;font-weight:700;white-space:nowrap}
+#nv{position:absolute;z-index:7;right:3vw;top:3vw;width:47vw;background:#fff;color:#161616;border-radius:1.2vw;border-left:.9vw solid #c01528;padding:1.4vw;box-shadow:0 .6vw 3vw rgba(0,0,0,.7);display:flex;align-items:center}
+#nv div{flex:1;min-width:0;padding-right:1.6vw}#nv svg{display:block;flex:none;width:13vw;height:13vw}
+#nv small{display:block;color:#c01528;font-weight:700;font-size:1.7vw}#nv b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:400 2.7vw/1.2 Anton,Impact,sans-serif;margin:.4vw 0 .6vw}#nv span{display:block;font-size:1.6vw;font-weight:700}
 .cheia #v{width:100vw;height:100vh;max-height:none;z-index:5}
 </style></head>
 <body><div id="v"><div id="dm"></div></div>
+<div id="nv" hidden><div><small id="nv0"></small><b id="nv1"></b><span id="nv2"></span></div><i id="nvq"></i></div>
 <div id="av" hidden>Aperte Voltar para sair</div>
 <div id="d"><img class="a" src="../logo-ph.png" alt="Corre 89 com PH Dragani"><img class="r" src="../logo89.png" alt="89 A Rádio Rock"><button id="s" type="button" hidden>Ligar o som</button><button id="t" type="button">Tela cheia</button><div id="q"><img src="qr.svg" alt="QR code do app do Corre 89"><p>Aponte o celular<br>e abra o app</p></div></div>
 <div id="b"><img id="c" class="x" src="../logo89.png" alt=""><div id="m"><small id="m0">No ar agora</small><b id="m1">Rock ao vivo</b><span id="m2"></span></div><div id="n"><small id="n0"></small><b id="n1"></b><span id="n2"></span></div></div>
-<script>
+<script src="qr.js"></script><script>
 (function(){
 var $=function(i){return document.getElementById(i)},z=function(n){return(n<10?'0':'')+n};
 function sp(){var d=new Date(Date.now()-108e5);return{d:d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate()),h:z(d.getUTCHours())+':'+z(d.getUTCMinutes()),w:d.getUTCDay()}}
@@ -62,12 +66,29 @@ $('c').onerror=function(){this.onerror=null;this.className='x';this.src='../logo
 // manchetes do programa: as mesmas do app (feed.json + roteiro ao vivo); fora dele, avisos fixos
 var L=[],pos=-1,rot=null,F=[['Corre 89','DE SEGUNDA A SEXTA, DAS 14H ÀS 17H','Com PH Dragani, ao vivo na 89 A Rádio Rock.'],['Promoções','WHATSAPP DA 89: 11 98921-5989','Mande sua mensagem e participe das promoções.'],['No celular','LEVE O CORRE 89 COM VOCÊ','Aponte a câmera para o QR code ou acesse phdragani.com.br/corre89']];
 function lista(){js('../app/feed.json',function(T){var n=sp();T=(T||[]).filter(function(x){return x.d==n.d});
- if(n.w%6==0||n.h<'14:13'||n.h>='17:30'){L=[];return}
+ if(n.w%6==0||n.h<'14:13'||n.h>='17:30'){L=[];novas([],n.h);return}
  js('https://corre89-roteiro.phdragani.workers.dev/?d='+n.d,function(r){if(r&&r.ok&&r.n&&r.n.length!==undefined)rot=r;var o=[],R=rot;
-  if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(m){if(!m.fora)o.push([q.h,m.t,m.x])}else if(q.t&&q.s)o.push([q.h,q.t,q.x])});
-   T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x])})}
-  else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x])});
-  o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});L=o.slice(0,12).map(function(x){return['No programa, '+x[0].replace(':','h'),x[1],x[2]]})})})}
+  if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(m){if(!m.fora)o.push([q.h,m.t,m.x,m.u,q.k])}else if(q.t&&q.s)o.push([q.h,q.t,q.x,q.u,q.k])});
+   T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x,x.u])})}
+  else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x,x.u,x.k])});
+  o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});novas(o,n.h);L=o.slice(0,12).map(function(x){return['No programa, '+x[0].replace(':','h'),x[1],x[2]]})})})}
+// aviso na tela cheia: entrou algo novo no programa, aparece um cartão com QR code que abre direto no app do celular
+var VI={},ntB=0,cB=0,hA='',FN=[],nvT=0;
+function qr(u){try{var q=qrcode(0,'M');q.addData('https://phdragani.com.br/corre89/#'+u);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){return''}}
+function avisa(r,t,x,u){if(!cheia)return;FN.push([r,t,x,u]);if(!nvT)mostra()}
+function mostra(){nvT=0;var o=cheia?FN.shift():null;if(!cheia)FN=[];$('nv').hidden=!o;if(!o)return;$('nv0').textContent=o[0];$('nv1').textContent=o[1];$('nv2').textContent=o[2];$('nvq').innerHTML=qr(o[3]);nvT=setTimeout(mostra,2e4)}
+function limpa(){clearTimeout(nvT);FN=[];mostra()}
+function yt(u){return(String(u).match(/(?:v=|youtu\.be\/)([\w-]{11})/)||[])[1]}
+function novas(o,h){var F=o.filter(function(x){return!VI['t'+x[1]]&&!(x[4]&&VI['k'+x[4]])}),l;F.forEach(function(x){VI['t'+x[1]]=1;if(x[4])VI['k'+x[4]]=1});if(!ntB){ntB=1;return}
+ l=+h.slice(0,2)*60+ +h.slice(3)-35;l=z(Math.floor(l/60))+':'+z(l%60);F=F.filter(function(x){return x[0]>=l});if(!F.length)return;var x=F.filter(function(x){return yt(x[3])})[0]||F[0],y=yt(x[3]),m=F.length-1;
+ avisa('Novo no app',x[1],(y?'Aponte o celular para assistir':'Aponte o celular para ler')+(m?' (e mais '+m+(m==1?' notícia)':' notícias)'):''),y?'y-'+y:'agora')}
+function agenda(){var n=sp(),h=n.h,a=hA;hA=h;if(n.w%6==0||h<'14:00'||h>='17:30')return;
+ if(a&&a<'14:40'&&h>='14:40')avisa('Novo no app','A PARADA DE HOJE','Aponte o celular para ouvir','paradas');
+ if(a&&a<'15:40'&&h>='15:40')js('../livrao/dias/'+n.d.slice(8)+n.d.slice(5,7)+'.json',function(o){if(o&&o.ano==n.d.slice(0,4))avisa('Novo no app','O LIVRÃO DE HOJE','Aponte o celular para ver as datas do dia','livrao')});
+ js('../app/colunas.json',function(C){js('../app/reprises.json',function(R){if(!C||!R)return;var D=C.filter(function(x){return x.d==n.d}).concat(n.d>'2027-01-01'?[]:(R[n.d]||[]).filter(function(x,i){return(['14:13','14:40','15:13','16:13','16:40'][i]||'99')<=h})).filter(function(x){return!VI[x.u]});D.forEach(function(x){VI[x.u]=1});if(!cB){cB=1;return}
+  D.slice(0,2).forEach(function(x){var m=String(x.u).match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);if(m)avisa('Coluna no app',x.n,'Aponte o celular para assistir','c-'+m[1])})})})}
+agenda();setInterval(agenda,2e4);
+var teT=0;function testa(x){clearTimeout(teT);if(!x)limpa();else if(/[?&]teste/.test(location.search))teT=setTimeout(function(){avisa('Novo no app','TESTE: TRAILER DE “CINCO JÚLIAS”','Aponte o celular para assistir','y-K2aReKrrT0c')},8e3)}
 lista();setInterval(lista,3e4);
 function gira(){var a=[],i;for(i=0;i<L.length;i++){a.push(L[i]);if(i%4==3)a.push(F[1+(i>>2)%2])}if(!L.length)a=F;pos=(pos+1)%a.length;var x=a[pos];$('n').style.opacity=0;setTimeout(function(){$('n0').textContent=x[0];$('n1').textContent=x[1]||'';$('n2').textContent=x[2]||'';$('n').style.opacity=1},pos<0?0:500)}
 gira();setInterval(gira,12e3);
@@ -93,7 +114,7 @@ var D=document,E=D.documentElement;function real(){return D.fullscreenElement||D
 function pede(){var f=E.requestFullscreen||E.webkitRequestFullscreen||E.webkitRequestFullScreen;if(f)try{var r=f.call(E);if(r&&r['catch'])r['catch'](function(){})}catch(e){}}
 function sai(){var f=D.exitFullscreen||D.webkitExitFullscreen||D.webkitCancelFullScreen;if(f&&real())try{var r=f.call(D);if(r&&r['catch'])r['catch'](function(){})}catch(e){}}
 function mudou(){if(!real())tela(false)}D.addEventListener('fullscreenchange',mudou);D.addEventListener('webkitfullscreenchange',mudou);
-var avT=0;function tela(x,h){if(x==cheia)return;cheia=x;tam();$('av').hidden=!x;clearTimeout(avT);if(x)avT=setTimeout(function(){$('av').hidden=true},5e3);if(x){pede();try{history.pushState('cheia','')}catch(e){}}else{sai();if(!h&&history.state=='cheia')history.back();$('t').focus()}}
+var avT=0;function tela(x,h){if(x==cheia)return;cheia=x;tam();testa(x);$('av').hidden=!x;clearTimeout(avT);if(x)avT=setTimeout(function(){$('av').hidden=true},5e3);if(x){pede();try{history.pushState('cheia','')}catch(e){}}else{sai();if(!h&&history.state=='cheia')history.back();$('t').focus()}}
 $('t').onclick=function(){tela(true)};addEventListener('popstate',function(){tela(false,1)});
 document.addEventListener('keydown',function(e){var c=e.keyCode;if(cheia){if(c==13||c>=37&&c<=40||c==27||c==10009){e.preventDefault();tela(false)}return}
  if(c>=37&&c<=40){var B=$('s').hidden?[$('t')]:[$('s'),$('t')],i=B.indexOf(document.activeElement);e.preventDefault();B[i<0?0:Math.max(0,Math.min(B.length-1,i+(c>38?1:-1)))].focus()}});
