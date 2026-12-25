@@ -123,6 +123,8 @@ let teT=0;function mudouTela(){clearTimeout(teT);if(!cheio()){FN=[];return mostr
 const TR={t:'TESTE: TRAILER DE “CINCO JÚLIAS”',x:'Exemplo de aviso, só para teste.',u:'https://www.youtube.com/watch?v=K2aReKrrT0c'};
 ['fullscreenchange','webkitfullscreenchange'].forEach(x=>document.addEventListener(x,mudouTela));
 if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled){cheia(false);$('tc').hidden=false}
+// botão de tela cheia do player: ele só avisa a página; se nada acontecer em 0,2 s, a página põe (ou tira) a transmissão da tela cheia
+addEventListener('message',e=>{if(e.origin!='https://geo.dailymotion.com'||typeof e.data!='string'||!e.data.includes('fullscreen_toggle_requested'))return;const antes=document.fullscreenElement;setTimeout(async()=>{if(document.fullscreenElement!=antes)return;try{if(antes)return await document.exitFullscreen();const t=$('tv');await(t.requestFullscreen?t.requestFullscreen():t.webkitRequestFullscreen());if(matchMedia('(pointer:coarse)').matches)await screen.orientation.lock('landscape')}catch(_){}},200)});
 // link direto (QR code da TV): #y-<vídeo>, #c-<coluna> ou #<aba>; só abre o que está no app hoje
 async function destino(){const m=location.hash.match(/^#(?:([yc])-([\w-]+)|(agora|paradas|colunas|livrao|insta|contato))$/);if(!m)return;history.replaceState(history.state,'',location.pathname+location.search);if(m[3])return ir(m[3]);
  if(m[1]=='y'){await feed();const x=[...FL,TR].find(x=>yt(x.u)==m[2]);return x?video(m[2],x.t,x.x):ir('agora')}
