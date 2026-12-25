@@ -105,11 +105,11 @@ setInterval(function(){var p=P;if(!p)return;p.getState().then(function(s){if(p!=
 var k=document.createElement('script');k.src='https://geo.dailymotion.com/libs/player/x1ll9a.js';k.onload=liga;k.onerror=simples;document.body.appendChild(k);setTimeout(function(){if(!P)simples()},12e3);
 
 // 1080p: o player só aceita o pedido depois de alguns segundos de vídeo, então pede de novo até ele confirmar. Engasgou duas vezes seguidas em 1080p, volta ao automático e tenta de novo em 10 min
-// botão Imagem: em TV mais lenta o 1080p atrasa o vídeo em relação ao som; "leve" fixa 720p (ou 480p); a escolha fica guardada na TV
+// botão Imagem: em TV mais lenta a imagem pesada pode atrasar o vídeo em relação ao som; "leve" fixa 480p (em 720p o PH ainda viu atraso); a escolha fica guardada na TV
 var leve=false;try{leve=localStorage.getItem('imagem')=='leve'}catch(e){}
 function rotulo(){$('hq').innerHTML=leve?'Imagem: leve':'Imagem: 1080p'}rotulo();
 $('hq').onclick=function(){leve=!leve;try{localStorage.setItem('imagem',leve?'leve':'')}catch(e){}rotulo();hd=null;fraco=0;liga()};
-setInterval(function(){var p=P;if(!p||!leve||hd==p)return;p.getState().then(function(s){if(p!=P||!leve||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0))return;var l=(s.videoQualitiesList||[]).map(String),q=l.indexOf('720')>=0?'720':'480';if(l.indexOf(q)<0)return;if(String(s.videoQuality)==q){hd=p;hdEm=Date.now();return}p.setQuality(q)},function(){})},4e3);
+setInterval(function(){var p=P;if(!p||!leve||hd==p)return;p.getState().then(function(s){if(p!=P||!leve||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0))return;var l=(s.videoQualitiesList||[]).map(String),q=l.indexOf('480')>=0?'480':'720';if(l.indexOf(q)<0)return;if(String(s.videoQuality)==q){hd=p;hdEm=Date.now();return}p.setQuality(q)},function(){})},4e3);
 var hd=null,hdEm=0,fraco=0;setInterval(function(){var p=P;if(!p||leve||hd==p||Date.now()<fraco)return;p.getState().then(function(s){if(p!=P||hd==p||s.adIsPlaying||!s.playerIsPlaying||!(s.videoTime>0)||(s.videoQualitiesList||[]).map(String).indexOf('1080')<0)return;if(String(s.videoQuality)=='1080'){hd=p;hdEm=Date.now();return}p.setQuality('1080')},function(){})},4e3);
 function engasgou(p){if(hd!=p||Date.now()-hdEm<2e4)return;hd=null;fraco=Date.now()+6e5;try{p.setQuality('default')}catch(e){}}
 
