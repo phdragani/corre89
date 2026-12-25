@@ -4,7 +4,7 @@ from urllib.parse import quote
 try: from playwright.sync_api import sync_playwright
 except ImportError: sync_playwright=None
 RR=os.path.abspath(os.path.dirname(__file__)+'/..')+'/'
-B='https://phdragani.github.io/corre89/'
+B='https://phdragani.com.br/corre89/'
 MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split()
 def gerar(slug):
  d=json.load(open(RR+f'livrao/dias/{slug}.json'));dd,mm=int(slug[:2]),int(slug[2:]);d['data']=f"{dd}{'º' if dd==1 else ''} de {MES[mm-1]}"

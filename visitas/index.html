@@ -17,7 +17,7 @@ h2{font:400 22px/1.2 Anton,sans-serif;letter-spacing:.01em;margin-bottom:12px}.g
 <div class="g"><section class="c"><h2>Páginas mais vistas</h2><div id="pg"></div></section><section class="c"><h2>Aplicativos mais clicados</h2><div id="ap"></div></section></div>
 <section class="c"><h2>Livrão, dia a dia</h2><div id="lv"></div></section><div><p class="n" id="at" aria-live="polite"></p><button id="sair" type="button">Desconectar este aparelho</button></div></div></main>
 <script>
-const W='https://phdragani.github.io/corre89',$=i=>document.getElementById(i);
+const W='https://phdragani.com.br/corre89',$=i=>document.getElementById(i);
 const PG=[['/','Todas as paradas'],['/active-eua','Active Rock EUA (segunda)'],['/alternative-eua','Alternative Rock EUA (terça)'],['/active-canada','Active Rock Canadá (quarta)'],['/alternative-canada','Alternative Rock Canadá (quinta)'],['/novidades','Novidades (sexta)'],['/app','App'],['/ao-vivo','Ao vivo']];
 const AP=[['sp','Spotify','#1DB954'],['yt','YouTube','#F00'],['dz','Deezer','#A238FF'],['am','Amazon Music','#00A8E1'],['td','Tidal','#111'],['ap','Apple Music','#FA243C']];
 const dia=n=>new Date(Date.now()-n*864e5).toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),fmt=n=>n.toLocaleString('pt-BR');
