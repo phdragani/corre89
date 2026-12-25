@@ -14,7 +14,7 @@ def gerar(slug):
      if t=='sp': return f'<iframe class="sp" title="{e(n)} no Spotify" src="https://open.spotify.com/embed/{i}?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>'
      return f'<iframe class="yt" title="Vídeo: {e(n)}" src="https://www.youtube-nocookie.com/embed/{i}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
  def card(x):
-     n=d['ano']-x['y'];idade=f'<small>{x["v"]}</small><b>{n}</b><small>{"ano" if n==1 else "anos"}</small>' if n else '<small class="hj">hoje</small>'
+     n=d['ano']-x['y'];idade=f'<small>{x["v"]}</small><b>{n}</b><small>{"ano" if n==1 else "anos"}</small><small class="an">({x["y"]})</small>' if n else '<small class="hj">hoje</small>'
      return f'<article><div class="top"><div class="i" data-y="{x["y"]}" data-v="{x["v"]}">{idade}</div><div class="t"><h2>{e(x["n"])}</h2><p>{e(x["t"]).replace(". Morreu em",".<br>Morreu em")}</p></div></div>{emb(x["p"],x["i"],x["n"])}</article>'
  cards='<div class="g">'+''.join(map(card,d['itens']))+'</div>'
  desc=', '.join(x.strip('“”') for x in d['og'][:4])+' e todas as datas de '+d['data']+'.'
@@ -33,7 +33,7 @@ def gerar(slug):
  .d{{display:inline-block;margin-top:14px;background:var(--blue);border:3px solid var(--k);border-radius:99px;padding:4px 18px;font-weight:700;font-size:18px}}
  main{{padding:22px 16px 36px}}.s{{font-size:38px;text-shadow:3px 3px 0 var(--k);margin:26px 0 16px}}main .s:first-child{{margin-top:6px}}article{{break-inside:avoid;margin:0 6px 24px 0}}@media(min-width:820px){{.g{{columns:2;column-gap:22px}}header h1{{font-size:52px}}header img{{width:280px}}}}
  article{{background:#fff;color:var(--k);border:4px solid var(--k);box-shadow:6px 6px 0 var(--k)}}.top{{display:flex;min-height:88px}}iframe{{border-top:4px solid var(--k)!important}}
- .i{{flex:none;width:86px;background:var(--yel);border-right:4px solid var(--k);text-align:center;padding:8px 0;display:flex;flex-direction:column;justify-content:center}}.i b{{font:400 46px/1.05 Anton,Impact,sans-serif;color:var(--red)}}.i .hj{{font-size:22px!important;color:var(--red)}}.i small{{font-weight:700;font-size:13px;line-height:1.1}}
+ .i{{flex:none;width:86px;background:var(--yel);border-right:4px solid var(--k);text-align:center;padding:8px 0;display:flex;flex-direction:column;justify-content:center}}.i b{{font:400 46px/1.05 Anton,Impact,sans-serif;color:var(--red)}}.i .hj{{font-size:22px!important;color:var(--red)}}.i small{{font-weight:700;font-size:13px;line-height:1.1}}.i .an{{margin-top:4px}}
  .t{{padding:12px 14px;align-self:center}}h2{{font-size:27px;overflow-wrap:break-word}}.t p{{margin-top:4px;font-size:15px}}
  iframe{{display:block;width:100%;border:0;box-sizing:content-box;background:#222}}.sp{{height:152px}}.yt{{aspect-ratio:16/9;height:auto}}
  .a{{display:grid;gap:12px;margin-top:30px;max-width:520px;margin-inline:auto}}.a button,.a a{{font:700 17px Poppins,sans-serif;min-height:54px;border:4px solid var(--k);box-shadow:5px 5px 0 var(--k);background:var(--yel);color:var(--k);text-align:center;text-decoration:none;display:grid;place-items:center;cursor:pointer;border-radius:0}}.a a{{background:#fff;padding:8px 12px}}.a .f{{background:var(--yel)}}
@@ -42,7 +42,7 @@ def gerar(slug):
  <header><div class="w"><h1>Livrão do <img src="../../logo-ph.png" alt="Corre 89 com PH Dragani" width="900" height="300"></h1><span class="d">{d["data"]}</span></div></header>
  <main><div class="w">{cards}<div class="a"><a class="f" href="{FORM}" target="_blank" rel="noopener">Faltou alguma informação? Conta pra gente!</a><a href="../../ao-vivo/">Ouvir o Corre 89 ao vivo</a></div></div></main>
  <footer>De segunda a sexta, das 14h às 17h, na<img src="../../logo89.png" alt="89 A Rádio Rock"></footer>
- <script>(()=>{{const h=new Date(),a=Math.max({d['ano']},h.getFullYear()-(h<new Date(h.getFullYear(),{mm-1},{dd})?1:0));document.querySelectorAll('.i').forEach(c=>{{const n=a-c.dataset.y;if(n>0)c.innerHTML='<small>'+c.dataset.v+'</small><b>'+n+'</b><small>'+(n==1?'ano':'anos')+'</small>'}})}})()</script>
+ <script>(()=>{{const h=new Date(),a=Math.max({d['ano']},h.getFullYear()-(h<new Date(h.getFullYear(),{mm-1},{dd})?1:0));document.querySelectorAll('.i').forEach(c=>{{const n=a-c.dataset.y;if(n>0)c.innerHTML='<small>'+c.dataset.v+'</small><b>'+n+'</b><small>'+(n==1?'ano':'anos')+'</small><small class="an">('+c.dataset.y+')</small>'}})}})()</script>
  <script>(function(){{try{{if(navigator.webdriver)return;var u='https://corre89.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}}catch(_){{}}}})();</script></body></html>'''
  O=RR+f'livrao/{d["slug"]}/';os.makedirs(O,exist_ok=True);open(O+'index.html','w').write(P)
  R='file://'+RR
