@@ -49,10 +49,12 @@ const casa=(D,d,hj,h,r)=>r?r.n.filter(n=>d<hj||n.h<=h).map(n=>{let m=D.find(x=>x
 async function feed(){const n=SP(),hoje=ymd(n),h=hm(n),T=(FJ=await js('feed.json')||FJ).concat(TESTE?[{d:hoje,h:'00:00',t:'TESTE: TRAILER DE “CINCO JÚLIAS”',x:'Exemplo de manchete com vídeo, só para teste.',u:'https://www.youtube.com/watch?v=K2aReKrrT0c'}]:[]).filter(x=>x.d<=hoje),no=n.getDay()%6>0&&h>='14:13',dia=async d=>{const D=T.filter(x=>x.d==d),r=await roteiro(d,hoje);await pauta(D,d,hoje,h,r);return casa(D,d,hoje,h,r).filter(x=>!x.fora&&(d<hoje||x.h<=h))};
  let d=hoje,L=no?await dia(d):T.filter(x=>x.d==d&&!x.fora&&x.h<=h);if(!L.length&&(d=T.map(x=>x.d).filter(x=>x<hoje).sort().pop()))L=await dia(d);L=L.sort((a,b)=>b.h.localeCompare(a.h));
  FL=L;novas(d==hoje?L:[],h);
- const H=L.length?(d==hoje?'':'<p style="margin-bottom:12px">Último programa: '+d.slice(8)+'/'+d.slice(5,7)+'</p>')+L.map(x=>{const y=(String(x.u).match(/(?:v=|youtu\.be\/)([\w-]{11})/)||[])[1],u=/^https:\/\//.test(x.u)?x.u:'';
+ // dia gravado (tem reprises): o convite fica no topo; as notícias do último programa, embaixo
+ const gr=d!=hoje&&L.length>0&&!!((await js('reprises.json')||{})[hoje]);
+ const H=L.length?(gr?convite():'')+(d==hoje?'':'<p style="margin-bottom:12px">Último programa: '+d.slice(8)+'/'+d.slice(5,7)+'</p>')+L.map(x=>{const y=(String(x.u).match(/(?:v=|youtu\.be\/)([\w-]{11})/)||[])[1],u=/^https:\/\//.test(x.u)?x.u:'';
   const c=`<span class="tx"><small>${esc(x.h.replace(':','h'))}</small><b>${esc(x.t)}</b>${esc(x.x)}</span>`+(y?`<span class="m"><img src="https://i.ytimg.com/vi/${y}/mqdefault.jpg" alt="" loading="lazy"></span>`:'');
   return kw(y?`<button class="k" data-y="${y}" data-t="${esc(x.t)}" data-x="${esc(x.x)}">${c}</button>`:u?`<a class="k" href="${esc(u)}" target="_blank" rel="noopener">${c}</a>`:`<div class="k">${c}</div>`,x.t+'\n'+x.x,u)}).join(''):hoje<='2027-01-01'?convite():'<div class="k"><span class="tx">As notícias entram aqui durante o programa, de segunda a sexta, das 14h às 17h.</span></div>';
- $('ft').textContent=!L.length&&hoje<='2027-01-01'?'Aproveite também':'Atualizações do programa';
+ $('ft').textContent=gr||!L.length&&hoje<='2027-01-01'?'Aproveite também':'Atualizações do programa';
  if(H!=ult){ult=H;$('feed').innerHTML=H}}
 // timeline: o robô do GitHub (app/programas.py) guarda cada programa depois das 17h
 let pgA=null,pgN=8;async function passados(){const L=await js('programas.json');if(!L)return void($('pgs').innerHTML||($('pgs').textContent='Não foi possível carregar os programas. Toque de novo em Programas.'));const z=JSON.stringify(L)+pgN;if(z==pgA)return;pgA=z;const ab=new Set([...document.querySelectorAll('#pgs details[open]')].map(x=>x.dataset.d));
