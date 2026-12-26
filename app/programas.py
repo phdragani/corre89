@@ -43,7 +43,10 @@ if __name__=='__main__':
         if d.weekday()>4: continue
         o=dia(d);v=next((x for x in A if x['d']==o['d']),{})
         if 'p' not in o and 'p' in v: o['p']=v['p']
-        if any(x['h']=='14:40' for x in o['c']): o.pop('p',None) # coluna na entrada 2: a parada não foi ao ar
+        if any(x['h']=='14:40' for x in o['c']) and 'p' in o: # coluna na entrada 2: a parada não foi ao ar; fica só o z, que o vigia compara
+            z=o.pop('p').get('z') or v.get('z')
+            if z: o['z']=z
+        elif 'p' not in o and 'z' in v: o['z']=v['z']
         if not(o['n'] or o['c'] or 'l' in o or 'p' in o): print('nada em',d); continue
         A=[x for x in A if x['d']!=o['d']]+[o];print(d,len(o['n']),'notas',len(o['c']),'colunas',o.get('p'))
     A.sort(key=lambda x:x['d'],reverse=True)

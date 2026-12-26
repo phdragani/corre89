@@ -16,9 +16,9 @@ def livrao():
     o=json.loads(pega(B+f'livrao/dias/{dd}.json'));exige(o['ano']==d.year and o['itens'],'o Livrão guardado é de outro ano');pega(B+f'livrao/{dd}/');return f"{len(o['itens'])} datas"
 def parada():
     S=spotify(PARADA[wd][1]);exige(len(S)>=10,f'só {len(S)} músicas no Spotify')
-    A=[x for x in le('programas.json',[]) if x['d']<d.isoformat() and D.date.fromisoformat(x['d']).weekday()==wd and x.get('p',{}).get('z')]
+    A=[x for x in le('programas.json',[]) if x['d']<d.isoformat() and D.date.fromisoformat(x['d']).weekday()==wd and (x.get('p',{}).get('z') or x.get('z'))]
     import hashlib
-    exige(not A or A[0]['p']['z']!=hashlib.md5(json.dumps(S).encode()).hexdigest()[:10],'a playlist do Spotify está igual à da semana passada');return f'{PARADA[wd][0]}, {len(S)} músicas'
+    exige(not A or (A[0].get('p',{}).get('z') or A[0].get('z'))!=hashlib.md5(json.dumps(S).encode()).hexdigest()[:10],'a playlist do Spotify está igual à da semana passada');return f'{PARADA[wd][0]}, {len(S)} músicas'
 def deezer():
     t=pega(B);b=[x for x in re.findall(r'\{id:"[^"]+".*?\}',t,re.S) if PARADA[wd][1] in x][0];i=re.search(r'deezer\.com/\w+/playlist/(\d+)',b)[1]
     X=[nt(x['title']) for x in json.loads(pega(f'https://api.deezer.com/playlist/{i}/tracks?limit=50'))['data']];S=[nt(t) for t,a in spotify(PARADA[wd][1])];f=[s for s in S if s not in X]
