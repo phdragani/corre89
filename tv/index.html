@@ -73,7 +73,7 @@ var FJ=[];function lista(){js('../app/feed.json',function(T){var n=sp();T=(FJ=T|
   if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(!m||m.fora){pauta();m=PV.filter(function(x){return x.k==q.k})[0]||m}if(m){if(!m.fora)o.push([q.h,m.t,m.x,m.u,q.k])}else if(q.t&&q.s)o.push([q.h,q.t,q.x,q.u,q.k])});
    T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x,x.u])})}
   else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x,x.u,x.k])});
-  o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});novas(o,n.h);L=o.slice(0,12).map(function(x){return['No programa, '+x[0].replace(':','h'),x[1],x[2]]})})})}
+  o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});novas(o,n.h);L=o.slice(0,12).map(function(x){return['No programa',x[1],x[2]]})})})}
 // aviso na tela cheia: entrou algo novo no programa, aparece um cartão com QR code que abre direto no app do celular
 var VI={},ntB=0,cB=0,hA='',FN=[],nvT=0;
 function qr(u){try{var q=qrcode(0,'M');q.addData('https://phdragani.com.br/corre89/#'+u);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){return''}}
