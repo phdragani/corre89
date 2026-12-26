@@ -17,8 +17,11 @@ def hoje(): return (D.datetime.now(D.timezone.utc)-D.timedelta(hours=3)).date()
 def dia(d):
     s=d.isoformat();r=json.loads(pega('https://corre89-roteiro.phdragani.workers.dev/?d='+s));F=[x for x in le('feed.json',[]) if x['d']==s];N=[]
     if r.get('ok'):
+        try: PV=[x for x in json.loads(pega('https://corre89-pauta.phdragani.workers.dev/manchetes.json')) if x.get('k') and x.get('t')] # vídeos de notas criadas no ar, no app da Pauta
+        except Exception: PV=[]
         for n in r['n']:
             m=next((x for x in F if x.get('k') and x['k']==n['k']),None)
+            if not m or m.get('fora'): m=next((x for x in PV if x['k']==n['k']),m)
             if m:
                 if not m.get('fora'): N.append({'h':n['h'],'t':m['t'],'x':m['x'],'u':m.get('u') or ''})
             elif n.get('t'): N.append({'h':n['h'],'t':n['t'],'x':n['x'],'u':n.get('u') or ''})

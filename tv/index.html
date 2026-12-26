@@ -65,10 +65,12 @@ $('c').onerror=function(){this.onerror=null;this.className='x';this.src='../logo
 
 // manchetes do programa: as mesmas do app (feed.json + roteiro ao vivo); fora dele, avisos fixos
 var L=[],pos=-1,rot=null,F=[['Corre 89','DE SEGUNDA A SEXTA, DAS 14H ÀS 17H','Com PH Dragani, ao vivo na 89 A Rádio Rock.'],['Promoções','WHATSAPP DA 89: 11 98921-5989','Mande sua mensagem e participe das promoções.'],['No celular','LEVE O CORRE 89 COM VOCÊ','Aponte a câmera para o QR code ou acesse phdragani.com.br/corre89']];
+// nota criada no ar: o vídeo vem do app da Pauta; só pergunta quando há nota sem manchete pronta
+var PV=[],pvQ=0;function pauta(){if(pvQ&&new Date-pvQ<6e4)return;pvQ=+new Date;js('https://corre89-pauta.phdragani.workers.dev/manchetes.json',function(j){if(j&&j.length!==undefined)PV=j.filter(function(m){return m.k&&m.t&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(m.u)})})}
 var FJ=[];function lista(){js('../app/feed.json',function(T){var n=sp();T=(FJ=T||FJ).filter(function(x){return x.d==n.d});
  if(n.w%6==0||n.h<'14:13'||n.h>='17:30'){L=[];novas([],n.h);return}
  js('https://corre89-roteiro.phdragani.workers.dev/?d='+n.d,function(r){if(r&&r.ok&&r.n&&r.n.length!==undefined)rot=r;var o=[],R=rot;
-  if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(m){if(!m.fora)o.push([q.h,m.t,m.x,m.u,q.k])}else if(q.t&&q.s)o.push([q.h,q.t,q.x,q.u,q.k])});
+  if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(!m||m.fora){pauta();m=PV.filter(function(x){return x.k==q.k})[0]||m}if(m){if(!m.fora)o.push([q.h,m.t,m.x,m.u,q.k])}else if(q.t&&q.s)o.push([q.h,q.t,q.x,q.u,q.k])});
    T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x,x.u])})}
   else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x,x.u,x.k])});
   o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});novas(o,n.h);L=o.slice(0,12).map(function(x){return['No programa, '+x[0].replace(':','h'),x[1],x[2]]})})})}
