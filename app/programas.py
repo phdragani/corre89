@@ -30,7 +30,7 @@ def dia(d):
     o={'d':s,'n':sorted(N,key=lambda x:x['h'])}
     C=[{**{k:x[k] for k in('n','x','u','c')},'h':'15:13'} for x in le('colunas.json',[]) if x['d']==s]
     if s in le('reprises.json',{}):
-        o['g']=1;C+=[{**{k:x[k] for k in('n','x','u','c')},'h':x.get('h') or h} for x,h in zip(le('reprises.json',{}).get(s,[]),['14:13','14:40','15:13','16:13','16:40'])]
+        C+=[{**{k:x[k] for k in('n','x','u','c')},'h':x.get('h') or h} for x,h in zip(le('reprises.json',{}).get(s,[]),['14:13','14:40','15:13','16:13','16:40'])]
     o['c']=C
     if d==hoje():
         T=spotify(PARADA[d.weekday()][1]);o['p']={'n':PARADA[d.weekday()][0],'t':[a+' – '+t for t,a in T[:3]],'z':hashlib.md5(json.dumps(T).encode()).hexdigest()[:10]}
@@ -43,6 +43,7 @@ if __name__=='__main__':
         if d.weekday()>4: continue
         o=dia(d);v=next((x for x in A if x['d']==o['d']),{})
         if 'p' not in o and 'p' in v: o['p']=v['p']
+        if any(x['h']=='14:40' for x in o['c']): o.pop('p',None) # coluna na entrada 2: a parada não foi ao ar
         if not(o['n'] or o['c'] or 'l' in o or 'p' in o): print('nada em',d); continue
         A=[x for x in A if x['d']!=o['d']]+[o];print(d,len(o['n']),'notas',len(o['c']),'colunas',o.get('p'))
     A.sort(key=lambda x:x['d'],reverse=True)
