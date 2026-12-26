@@ -87,7 +87,7 @@ function novas(o,h){var F=o.filter(function(x){return!VI['t'+x[1]]&&!(x[4]&&VI['
 function agenda(){var n=sp(),h=n.h,a=hA;hA=h;if(n.w%6==0||h<'14:00'||h>='17:30')return;
  if(a&&a<'14:40'&&h>='14:40')avisa('Novo no app','A PARADA DE HOJE','Aponte o celular para ouvir','paradas');
  if(a&&a<'15:40'&&h>='15:40')js('../livrao/dias/'+n.d.slice(8)+n.d.slice(5,7)+'.json',function(o){if(o&&o.ano==n.d.slice(0,4))avisa('Novo no app','O LIVRÃO DE HOJE','Aponte o celular para ver as datas do dia','livrao')});
- js('../app/colunas.json',function(C){js('../app/reprises.json',function(R){if(!C||!R)return;var D=C.filter(function(x){return x.d==n.d}).concat(n.d>'2027-01-01'?[]:(R[n.d]||[]).filter(function(x,i){return(['14:13','14:40','15:13','16:13','16:40'][i]||'99')<=h})).filter(function(x){return!VI[x.u]});D.forEach(function(x){VI[x.u]=1});if(!cB){cB=1;return}
+ js('../app/colunas.json',function(C){js('../app/reprises.json',function(R){if(!C||!R)return;var D=C.filter(function(x){return x.d==n.d}).concat((R[n.d]||[]).filter(function(x,i){return(x.h||['14:13','14:40','15:13','16:13','16:40'][i]||'99')<=h})).filter(function(x){return!VI[x.u]});D.forEach(function(x){VI[x.u]=1});if(!cB){cB=1;return}
   D.slice(0,2).forEach(function(x){var m=String(x.u).match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);if(m)avisa('Coluna no app',x.n,'Aponte o celular para assistir','c-'+m[1])})})})}
 agenda();setInterval(agenda,2e4);
 var teT=0;function testa(x){clearTimeout(teT);if(!x)limpa();else if(/[?&]teste/.test(location.search))teT=setTimeout(function(){avisa('Novo no app','TESTE: TRAILER DE “CINCO JÚLIAS”','Aponte o celular para assistir','y-K2aReKrrT0c')},8e3)}
