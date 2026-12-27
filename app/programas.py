@@ -27,6 +27,9 @@ def dia(d):
             elif n.get('t'): N.append({'h':n['h'],'t':n['t'],'x':n['x'],'u':n.get('u') or ''})
         N+=[{'h':x['h'],'t':x['t'],'x':x['x'],'u':x.get('u') or ''} for x in F if not x.get('fora') and (not x.get('k') or str(x.get('e',''))[:2] not in r['v'])]
     else: N=[{'h':x['h'],'t':x['t'],'x':x['x'],'u':x.get('u') or ''} for x in F if not x.get('fora')]
+    try: PT=[x for x in json.loads(pega('https://corre89-pauta.phdragani.workers.dev/postadas.json')) if x.get('d')==s and x.get('t') and not x.get('teste')] # postadas pelo botão Postar do roteiro
+    except Exception: PT=[]
+    N+=[{'h':x['h'],'t':x['t'],'x':x.get('x') or '','u':x.get('u') or ''} for x in PT if x['t'] not in [n['t'] for n in N]]
     o={'d':s,'n':sorted(N,key=lambda x:x['h'])}
     C=[{**{k:x[k] for k in('n','x','u','c')},'h':'15:13'} for x in le('colunas.json',[]) if x['d']==s]
     if s in le('reprises.json',{}):
