@@ -1,6 +1,8 @@
 name: Guarda o programa do dia
 on:
-  schedule:
+  schedule: # 17h04 e 17h24; 18h17 e 19h47 são reserva (o GitHub às vezes atrasa)
+    - cron: '4 20 * * 1-5'
+    - cron: '24 20 * * 1-5'
     - cron: '17 21 * * 1-5'
     - cron: '47 22 * * 1-5'
   workflow_dispatch:
