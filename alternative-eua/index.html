@@ -155,6 +155,8 @@ if(ONLY){const p=P.find(x=>x.id===ONLY);document.getElementById('lista').innerHT
 else document.getElementById('lista').innerHTML=P.map(p=>`<section class="pl${p.feat?' feat':''}" id="${p.id}">
 <span class="tag">${esc(p.tag)}</span><h2>${esc(p.nome)}</h2>
 <div class="btns">${Object.keys(I).map(k=>`<a class="${k}" data-pl="${p.id}" href="${esc(p[k])}" target="_blank" rel="noopener">${I[k][1]}${I[k][0]}</a>`).join('')}</div></section>`).join('');
+// Apple Music: a playlist é recriada toda semana; o link novo vem do Drive, pelo app da Pauta. Sem resposta, fica o link escrito acima.
+fetch('https://corre89-pauta.phdragani.workers.dev/links.json').then(r=>r.json()).then(j=>document.querySelectorAll('a.ap[data-pl]').forEach(a=>{const u=(j[a.dataset.pl]||{}).ap;if(/^https:\/\/music\.apple\.com\/br\/playlist\/pl\.u-\w+$/.test(u))a.href=u})).catch(()=>{});
 if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}
 }
 </script>
