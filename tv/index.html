@@ -53,30 +53,41 @@ function js(u,f){var x=new XMLHttpRequest(),k=0,g=function(j){if(!k){k=1;f(j)}};
 function tam(){document.documentElement.className=(innerWidth/innerHeight>1.79?'baixa ':'')+(cheia?'cheia':'')}
 var cheia=false;addEventListener('resize',tam);tam();
 
+// cano ao vivo: a TV fica ligada ao Palco (Worker "corre89-pauta") e recebe tudo quando muda, sem perguntar; se não ligar, consulta 1 vez por minuto
+var AV={a:null,p:null,m:null,r:{}},CASA='corre89-pauta.phdragani.workers.dev',cano=null,canoN=0,canoT=0,canoEm=0,modoEm='',chegou=0,fila=[];
+function pronto(f){if(chegou)f();else fila.push(f)}
+function chega(){if(chegou)return;chegou=1;fila.forEach(function(f){f()});fila=[]}
+setTimeout(chega,6e3);
+function recebe(o){if(!o||typeof o!='object')return;var k,ja=chegou;for(k in o)if(k=='r')for(var d in o.r)AV.r[d]=o.r[d];else AV[k]=o[k];chega();if(!ja)return;if('a'in o)musica();if('p'in o||'m'in o||o.r&&o.r[sp().d])lista()}
+function modo(){return navigator.webdriver||document.hidden?'x':'t'}
+function ligado(){return!!cano&&cano.readyState==1}
+function conecta(){clearTimeout(canoT);if(cano&&cano.readyState<2)return;var w;try{w=new WebSocket('wss://'+CASA+'/ao-vivo?m='+(modoEm=modo()))}catch(e){return religa()}cano=w;
+ w.onopen=function(){canoEm=+new Date};w.onmessage=function(e){canoEm=+new Date;if(e.data=='pong')return;canoN=0;var j=null;try{j=JSON.parse(e.data)}catch(x){}recebe(j)};w.onclose=function(){if(cano==w){cano=null;religa()}}}
+function religa(){canoN++;clearTimeout(canoT);canoT=setTimeout(conecta,Math.min(12e4,2e3*Math.pow(2,Math.min(canoN,6)))*(.5+Math.random()))}
+setInterval(function(){var m=modo();if(ligado()&&m!=modoEm)try{cano.send(modoEm=m)}catch(e){}},2e3);
+setInterval(function(){if(!ligado())return;if(new Date-canoEm>2e5)return cano.close();cano.send('ping')},9e4);
+setInterval(function(){if(!ligado())js('https://'+CASA+'/ao-vivo.json',recebe)},7e4);
+
 // música no ar
 var nomes={};js('../app/nomes.json',function(j){nomes=j||{}});
 function banda(a){a=a||'';var k=a;try{k=a.normalize('NFD')}catch(e){}k=k.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');return nomes.hasOwnProperty(k)?nomes[k]:a}
-function musica(){js('https://corre89-agora.phdragani.workers.dev/',function(j){
+var mT=0;function musica(){pronto(function(){var j=AV.a;
  if(j&&!j.erro){var t=j.ok&&j.musica,p=noAr(),c=/^https:\/\//.test(j.capa||'')?j.capa:'../logo89.png';
   $('m0').textContent=t?'Tocando agora':'No ar agora';$('m1').textContent=t?j.musica:p?'Corre 89':j.quem||'Rock ao vivo';$('m2').textContent=t?banda(j.artista):p?'Com PH Dragani, até as 17h':'89 A Rádio Rock';
   if($('c').getAttribute('src')!=c)$('c').src=c;$('c').className=c.charAt(0)=='.'?'x':''}
- setTimeout(musica,j?15e3:6e4)})}
-$('c').onerror=function(){this.onerror=null;this.className='x';this.src='../logo89.png'};musica();
+ clearTimeout(mT);mT=setTimeout(musica,15e3)})}
+$('c').onerror=function(){this.onerror=null;this.className='x';this.src='../logo89.png'};conecta();musica();
 
 // manchetes do programa: as mesmas do app (feed.json + roteiro ao vivo); fora dele, avisos fixos
 var L=[],pos=-1,rot=null,F=[['Corre 89','DE SEGUNDA A SEXTA, DAS 14H ÀS 17H','Com PH Dragani, ao vivo na 89 A Rádio Rock.'],['Promoções','WHATSAPP DA 89: 11 98921-5989','Mande sua mensagem e participe das promoções.'],['No celular','LEVE O CORRE 89 COM VOCÊ','Aponte a câmera para o QR code ou acesse phdragani.com.br/corre89']];
 // nota criada no ar: o vídeo vem do app da Pauta; só pergunta quando há nota sem manchete pronta
-var PV=[],pvQ=0;function pauta(){if(pvQ&&new Date-pvQ<6e4)return;pvQ=+new Date;js('https://corre89-pauta.phdragani.workers.dev/manchetes.json',function(j){if(j&&j.length!==undefined)PV=j.filter(function(m){return m.k&&m.t&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(m.u)})})}
-// plateia: conta esta TV entre os aparelhos com o app aberto; o número é sorteado e não identifica ninguém
-var sid='',sinEm=0;while(sid.length<16)sid+=Math.floor(Math.random()*16).toString(16);
-function sinal(){if(!noAr()||navigator.webdriver||document.hidden)return'';sinEm=+new Date;return'?i='+sid+'&m=t'}
-setInterval(function(){var q=new Date-sinEm>55e3&&sinal();if(q)js('https://corre89-pauta.phdragani.workers.dev/aqui'+q,function(){})},5e3);
+var PV=[];function pauta(){var j=AV.m;if(j&&j.length!==undefined)PV=j.filter(function(m){return m.k&&m.t&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(m.u)})}
 // botão Postar do roteiro: a manchete entra na hora, sem esperar o horário programado
-var PT=[];function postadas(n,f){var te=/[?&]teste/.test(location.search);if(!te&&(n.w%6==0||n.h<'10:00'||n.h>'18:00'))return f([]);js('https://corre89-pauta.phdragani.workers.dev/postadas.json'+sinal(),function(j){if(j&&j.length!==undefined)PT=j;f(PT.filter(function(m){return m&&m.k&&m.t&&m.d==n.d&&m.h<=n.h&&(!m.teste||te)}).map(function(m){return[m.h,m.t,m.x||'',m.u||'',m.k]}))})}
+var PT=[];function postadas(n,f){var te=/[?&]teste/.test(location.search);if(!te&&(n.w%6==0||n.h<'10:00'||n.h>'18:00'))return f([]);pronto(function(){var j=AV.p;if(j&&j.length!==undefined)PT=j;f(PT.filter(function(m){return m&&m.k&&m.t&&m.d==n.d&&m.h<=n.h&&(!m.teste||te)}).map(function(m){return[m.h,m.t,m.x||'',m.u||'',m.k]}))})}
 function junta(o,n){postadas(n,function(X){o=o.filter(function(x){return!X.some(function(p){return p[4]==x[4]||p[1]==x[1]})}).concat(X);o.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});novas(o,n.h);L=o.slice(0,12).map(function(x){return['No programa',x[1],x[2]]})})}
 var FJ=[];function lista(){js('../app/feed.json',function(T){var n=sp();T=(FJ=T||FJ).filter(function(x){return x.d==n.d});
  if(n.w%6==0||n.h<'14:13'||n.h>='17:30'){junta([],n);return}
- js('https://corre89-roteiro.phdragani.workers.dev/?d='+n.d,function(r){if(r&&r.ok&&r.n&&r.n.length!==undefined)rot=r;var o=[],R=rot;
+ pronto(function(){var r=AV.r[n.d];if(r&&r.ok&&r.n&&r.n.length!==undefined)rot=r;var o=[],R=rot;
   if(R&&(!R.d||R.d==n.d)){R.n.forEach(function(q){if(q.h>n.h)return;var m=T.filter(function(x){return x.k&&x.k==q.k})[0];if(!m||m.fora){pauta();m=PV.filter(function(x){return x.k==q.k})[0]||m}if(m){if(!m.fora)o.push([q.h,m.t,m.x,m.u,q.k])}else if(q.t&&q.s)o.push([q.h,q.t,q.x,q.u,q.k])});
    T.forEach(function(x){if(!x.fora&&x.h<=n.h&&(!x.k||(R.v||[]).indexOf(String(x.e).slice(0,2))<0))o.push([x.h,x.t,x.x,x.u])})}
   else T.forEach(function(x){if(!x.fora&&x.h<=n.h)o.push([x.h,x.t,x.x,x.u,x.k])});
