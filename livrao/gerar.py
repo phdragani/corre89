@@ -13,9 +13,10 @@ def gerar(slug):
      if not t: return ''
      if t=='sp': return f'<iframe class="sp" title="{e(n)} no Spotify" src="https://open.spotify.com/embed/{i}?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>'
      return f'<iframe class="yt" title="Vídeo: {e(n)}" src="https://www.youtube-nocookie.com/embed/{i}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+ def foto(x): return f'<img src="../../{x["f"]}" alt="Foto de {e(x["n"])}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--red);border-top:4px solid var(--k)">'
  def card(x):
      n=d['ano']-x['y'];idade=f'<small>{x["v"]}</small><b>{n}</b><small>{"ano" if n==1 else "anos"}</small><small class="an">({x["y"]})</small>' if n else '<small class="hj">hoje</small>'
-     return f'<article><div class="top"><div class="i" data-y="{x["y"]}" data-v="{x["v"]}">{idade}</div><div class="t"><h2>{e(x["n"])}</h2><p>{e(x["t"]).replace(". Morreu em",".<br>Morreu em")}</p></div></div>{emb(x["p"],x["i"],x["n"])}</article>'
+     return f'<article><div class="top"><div class="i" data-y="{x["y"]}" data-v="{x["v"]}">{idade}</div><div class="t"><h2>{e(x["n"])}</h2><p>{e(x["t"]).replace(". Morreu em",".<br>Morreu em")}</p></div></div>{foto(x) if x.get("f") else emb(x["p"],x["i"],x["n"])}</article>'
  cards='<div class="g">'+''.join(map(card,d['itens']))+'</div>'
  desc=', '.join(x.strip('“”') for x in d['og'][:4])+' e todas as datas de '+d['data']+'.'
  FORM='https://docs.google.com/forms/d/e/1FAIpQLSfFX3W3wGdXlnVm0vO_sPu-Ha8Bsf-5O9Tplwv3dhQEFzl0Tg/viewform?usp=pp_url&amp;entry.1425951259='+quote(d['data'])
