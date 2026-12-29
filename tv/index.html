@@ -69,7 +69,7 @@ var L=[],pos=-1,rot=null,F=[['Corre 89','DE SEGUNDA A SEXTA, DAS 14H ÀS 17H','C
 var PV=[],pvQ=0;function pauta(){if(pvQ&&new Date-pvQ<6e4)return;pvQ=+new Date;js('https://corre89-pauta.phdragani.workers.dev/manchetes.json',function(j){if(j&&j.length!==undefined)PV=j.filter(function(m){return m.k&&m.t&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(m.u)})})}
 // plateia: conta esta TV entre os aparelhos com o app aberto; o número é sorteado e não identifica ninguém
 var sid='',sinEm=0;while(sid.length<16)sid+=Math.floor(Math.random()*16).toString(16);
-function sinal(){if(navigator.webdriver||document.hidden)return'';sinEm=+new Date;return'?i='+sid+'&m=t'}
+function sinal(){if(!noAr()||navigator.webdriver||document.hidden)return'';sinEm=+new Date;return'?i='+sid+'&m=t'}
 setInterval(function(){var q=new Date-sinEm>55e3&&sinal();if(q)js('https://corre89-pauta.phdragani.workers.dev/aqui'+q,function(){})},5e3);
 // botão Postar do roteiro: a manchete entra na hora, sem esperar o horário programado
 var PT=[];function postadas(n,f){var te=/[?&]teste/.test(location.search);if(!te&&(n.w%6==0||n.h<'10:00'||n.h>'18:00'))return f([]);js('https://corre89-pauta.phdragani.workers.dev/postadas.json'+sinal(),function(j){if(j&&j.length!==undefined)PT=j;f(PT.filter(function(m){return m&&m.k&&m.t&&m.d==n.d&&m.h<=n.h&&(!m.teste||te)}).map(function(m){return[m.h,m.t,m.x||'',m.u||'',m.k]}))})}
