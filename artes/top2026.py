@@ -27,7 +27,7 @@ def capa(f,pa):
  return BASE+f'''<body style="width:1000px;height:1000px"><div class="a c" style="background:#F1B30C;width:620px;height:620px;left:560px;top:-190px"></div><div class="a c" style="background:#0399C9;width:460px;height:460px;left:-170px;top:690px"></div><div class="a st"></div>
 <div class="a" style="left:60px;top:46px;display:flex;flex-direction:column;align-items:flex-start"><img class="lg" src="{F}logo-ph.png" style="width:560px;margin-left:-8px"><div class="tag" style="margin:14px 0 6px;font-size:40px;height:76px;line-height:68px;padding:0 34px">TOP 25</div><h1 style="font-size:128px;line-height:146px">As mais<br>tocadas<br>de 2026</h1></div>
 <img class="a ph" src="{F}ph.jpg" style="left:548px;top:366px;width:380px;height:380px"><div class="a" style="left:60px;right:60px;top:822px;display:flex;justify-content:center"><div class="bx" style="font-size:58px;height:104px;line-height:94px">{f} · {pa}</div></div>'''
-os.makedirs('/home/claude/capas',exist_ok=True)
+os.makedirs(R+'stories/capas',exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch()
  def shot(h,w,hh,o,**k):
@@ -37,4 +37,5 @@ with sync_playwright() as p:
  for i,f,pa,*_ in P:
   shot(og('index','TOP 25','As mais tocadas<br>de 2026',f'{f} · {pa}').replace('font-size:42px;height:76px','font-size:38px;height:72px'),1200,630,R+f'og/2026-{i}.jpg',type='jpeg',quality=90)
   shot(story('x','TOP 25','As mais tocadas<br>de 2026',f'{f} · {pa}').replace('font-size:62px;height:100px','font-size:56px;height:100px'),1080,1920,R+f'stories/2026-{i}.png')
-  shot(capa(f,pa),1000,1000,f'/home/claude/capas/{i}.jpg',type='jpeg',quality=93)
+  shot(og('index','TOP 25','As mais tocadas<br>de 2026',f'{f} · {pa}').replace('font-size:42px;height:76px','font-size:38px;height:72px').replace('height:630px','height:675px').replace('top:90px','top:108px').replace('top:458px','top:482px'),1200,675,R+f'stories/capas/2026-{i}-yt.jpg',type='jpeg',quality=93)
+  shot(capa(f,pa),1000,1000,f'{R}stories/capas/2026-{i}.jpg',type='jpeg',quality=93)
