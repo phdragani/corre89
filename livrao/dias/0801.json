@@ -4,11 +4,11 @@
  "og": [
   "David Bowie",
   "Elvis Presley",
+  "Nirvana",
   "Robby Krieger",
-  "Rush",
   "Stephen Hawking"
  ],
- "post": "Dia de gigantes: David Bowie, que faria 80 anos, Elvis Presley e Robby Krieger, dos Doors, nas datas de hoje.",
+ "post": "Dia de gigantes: David Bowie, que faria 80 anos, Elvis Presley e o último show do Nirvana nos EUA nas datas de hoje.",
  "itens": [
   {
    "v": "há",
@@ -17,6 +17,14 @@
    "t": "David Bowie lançou seu último álbum. Tem “Lazarus” e “I Can’t Give Everything Away”.",
    "p": "sp",
    "i": "album/0vxg8oJKDu3i0bXQu7vEpi"
+  },
+  {
+   "v": "há",
+   "y": 1994,
+   "n": "Nirvana",
+   "t": "A banda fez seu último show nos EUA, na Seattle Center Arena, em Seattle.",
+   "p": "yt",
+   "i": "n6P0SitRwy8"
   },
   {
    "v": "há",
